@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>전화번호부</title>
+    <link rel="stylesheet" href="./contact.css" />
+  </head>
+  <body>
+    <div>
+      <h1>전화번호부</h1>
+      <h2>새로운 연락처 등록</h2>
+    </div>
+
+    <div class="form">
+      <p>이름</p>
+      <input class="field" id="nameInput" placeholder="이름을 입력하세요." />
+      <p>전화번호</p>
+      <input class="field" id="phoneInput" placeholder="010-xxxx-xxxx" />
+      <button onclick="addContact()">등록</button>
+    </div>
+
+    <div>
+      <h2>연락처 목록</h2>
+    </div>
+
+    <div id="list">
+      <div class="card">
+        <p class="name">홍길동</p>
+        <p>010-1234-5678</p>
+        <button class="delete" onclick="deleteContact(this)">삭제</button>
+      </div>
+
+      <div class="card">
+        <p class="name">김철수</p>
+        <p>010-2222-3333</p>
+        <button class="delete" onclick="deleteContact(this)">삭제</button>
+      </div>
+    </div>
+
+    <script src="./contact.js"></script>
+  </body>
+</html>
