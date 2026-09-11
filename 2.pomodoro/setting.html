@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Setting</title>
+  <link rel="stylesheet" href="setting.css" />
+</head>
+<body>
+  <main class="setting">
+    <h3 class="setting__title">Setting</h3>
+
+    <label class="setting__field">
+      <span class="setting__label">타이머 시간 (분)</span>
+      <input type="number" class="setting__input" id="minutesInput" min="1" max="60" value="25" />
+    </label>
+
+    <button type="button" class="setting__submit" id="submitBtn">설정 완료</button>
+  </main>
+
+  <script src="setting.js"></script>
+</body>
+</html>

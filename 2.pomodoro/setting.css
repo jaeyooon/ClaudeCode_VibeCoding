@@ -1,0 +1,78 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #0a0e2a;
+  font-family: "Segoe UI", "Malgun Gothic", sans-serif;
+  color: #f8f9fa;
+}
+
+.setting {
+  width: 100%;
+  max-width: 360px;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.setting__title {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  color: #ef476f;
+}
+
+.setting__field {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.setting__label {
+  font-size: 14px;
+  color: #9e9e9e;
+}
+
+.setting__input {
+  width: 120px;
+  padding: 12px 14px;
+  font-size: 16px;
+  text-align: center;
+  color: #f8f9fa;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+}
+
+.setting__input:focus {
+  outline: none;
+  border-color: #ef476f;
+}
+
+.setting__submit {
+  width: 120px;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #f8f9fa;
+  background-color: #ef476f;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.setting__submit:hover {
+  opacity: 0.85;
+}
