@@ -1,0 +1,186 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 40px 20px;
+  background-color: #fdf6ec;
+  font-family: "Segoe UI", "Malgun Gothic", sans-serif;
+  color: #3a3a3a;
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+h2 {
+  text-align: center;
+  font-size: 28px;
+  margin-bottom: 32px;
+  color: #4a3f35;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.btn-write {
+  background-color: #4a3f35;
+  border-color: #4a3f35;
+  color: #fff;
+}
+
+.btn-write:hover {
+  background-color: #35291f;
+  color: #fff;
+}
+
+.btn-delete-all {
+  color: #b05c4d;
+  border-color: #f0d8d2;
+}
+
+.btn-delete-all:hover {
+  background-color: #fbe9e6;
+}
+
+.sort-toggle {
+  display: inline-flex;
+  margin-bottom: 16px;
+  border: 1px solid #e8ddce;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.sort-btn {
+  border: none;
+  background-color: #fff;
+  color: #7a6f63;
+  font-size: 13px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sort-btn + .sort-btn {
+  border-left: 1px solid #e8ddce;
+}
+
+.sort-btn:hover {
+  background-color: #f3ecdf;
+}
+
+.sort-btn.active {
+  background-color: #4a3f35;
+  color: #fff;
+}
+
+.diary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.diary-item {
+  background-color: #ffffff;
+  border: 1px solid #e8ddce;
+  border-radius: 12px;
+  padding: 20px 24px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.diary-title {
+  margin: 0 0 10px;
+  font-size: 18px;
+  color: #4a3f35;
+}
+
+.diary-content {
+  display: block;
+  width: 100%;
+  margin: 0 0 14px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #5c5c5c;
+  border: none;
+  background: transparent;
+  padding: 0;
+  resize: none;
+  min-height: 60px;
+  box-sizing: border-box;
+}
+
+.diary-content:focus {
+  outline: none;
+}
+
+.diary-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.diary-date {
+  font-size: 12px;
+  color: #a8998a;
+}
+
+.diary-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn {
+  border: 1px solid #e8ddce;
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  background-color: #fff;
+  color: #4a3f35;
+  transition: background-color 0.15s ease;
+}
+
+.btn-edit:hover {
+  background-color: #f3ecdf;
+}
+
+.btn-delete {
+  color: #b05c4d;
+  border-color: #f0d8d2;
+}
+
+.btn-delete:hover {
+  background-color: #fbe9e6;
+}
+
+.diary-title-input,
+.diary-content-input {
+  width: 100%;
+  font-family: inherit;
+  color: inherit;
+  border: 1px solid #e8ddce;
+  border-radius: 6px;
+  padding: 6px 8px;
+  box-sizing: border-box;
+}
+
+.diary-title-input {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.diary-content-input {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.6;
+  resize: vertical;
+  min-height: 60px;
+}

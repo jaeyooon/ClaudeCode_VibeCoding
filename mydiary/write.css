@@ -1,0 +1,47 @@
+.write-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.write-label {
+  font-size: 13px;
+  color: #7a6f63;
+  margin-bottom: 6px;
+}
+
+.write-content-input {
+  height: 240px;
+  resize: vertical;
+}
+
+/* 제목 input은 메인 페이지 수정 모드(.diary-title-input)와 달리
+   작성 페이지의 다른 입력 요소들과 동일한 폰트 크기로 보이도록 덮어씁니다. */
+.write-form .diary-title-input {
+  font-size: 14px;
+  font-weight: normal;
+}
+
+.write-calendar {
+  width: 100%;
+  font-family: inherit;
+  color: inherit;
+  border: 1px solid #e8ddce;
+  border-radius: 6px;
+  padding: 6px 8px;
+  box-sizing: border-box;
+  margin: 0 0 14px;
+}
+
+.write-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.btn-cancel {
+  color: #7a6f63;
+}
+
+.btn-cancel:hover {
+  background-color: #f3ecdf;
+}

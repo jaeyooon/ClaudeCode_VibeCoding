@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Diary</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <main class="container">
+    <h2>My Diary📒</h2>
+
+    <div class="toolbar">
+      <button type="button" class="btn btn-write" onclick="handleAdd()">✏️ 일기 작성</button>
+      <button type="button" class="btn btn-delete-all" onclick="handleDeleteAll()">🗑️ 전체 삭제</button>
+    </div>
+
+    <div class="sort-toggle">
+      <button type="button" class="sort-btn active" onclick="handleSortNewest(this)">최신순</button>
+      <button type="button" class="sort-btn" onclick="handleSortOldest(this)">오래된 순</button>
+    </div>
+
+    <div class="diary-list">
+      <div class="diary-item">
+        <h3 class="diary-title">오늘의 첫 일기</h3>
+        <textarea class="diary-content" readonly>날씨가 맑아서 오랜만에 산책을 다녀왔다. 공원에 사람이 많았지만 그래도 기분 좋은 하루였다.</textarea>
+        <div class="diary-footer">
+          <span class="diary-date">2026.09.09</span>
+          <div class="diary-actions">
+            <button type="button" class="btn btn-edit" onclick="handleEdit(this)">수정</button>
+            <button type="button" class="btn btn-delete" onclick="handleDelete(this)">삭제</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="diary-item">
+        <h3 class="diary-title">프로젝트 시작</h3>
+        <textarea class="diary-content" readonly>드디어 다이어리 웹 프로젝트를 시작했다. HTML과 CSS로 먼저 UI를 만들어보기로 했다. 차근차근 진행해보자.</textarea>
+        <div class="diary-footer">
+          <span class="diary-date">2026.09.10</span>
+          <div class="diary-actions">
+            <button type="button" class="btn btn-edit" onclick="handleEdit(this)">수정</button>
+            <button type="button" class="btn btn-delete" onclick="handleDelete(this)">삭제</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="diary-item">
+        <h3 class="diary-title">회고</h3>
+        <textarea class="diary-content" readonly>하루를 돌아보며 오늘 배운 것들을 정리했다. 작은 성취라도 꾸준히 기록하는 습관을 들이고 싶다.</textarea>
+        <div class="diary-footer">
+          <span class="diary-date">2026.09.11</span>
+          <div class="diary-actions">
+            <button type="button" class="btn btn-edit" onclick="handleEdit(this)">수정</button>
+            <button type="button" class="btn btn-delete" onclick="handleDelete(this)">삭제</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="index.js"></script>
+</body>
+</html>
