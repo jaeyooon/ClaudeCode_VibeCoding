@@ -4,9 +4,22 @@ const MAX_MINUTES = 60;
 const DEFAULT_MINUTES = 25;
 
 const timeEl = document.getElementById("time");
+const clockEl = document.getElementById("clock");
 const startBtn = document.getElementById("startBtn");
 const stopBtn = document.getElementById("stopBtn");
 const resetBtn = document.getElementById("resetBtn");
+
+// 현재 시각을 표시한다.
+function renderClock() {
+  const now = new Date();
+  const hh = String(now.getHours()).padStart(2, "0");
+  const mm = String(now.getMinutes()).padStart(2, "0");
+  const ss = String(now.getSeconds()).padStart(2, "0");
+  clockEl.textContent = `${hh}:${mm}:${ss}`;
+}
+
+renderClock();
+setInterval(renderClock, 1000);
 
 // 설정 페이지에서 저장한 시간을 읽어온다. 없거나 범위를 벗어나면 기본값 사용.
 function getConfiguredMinutes() {
