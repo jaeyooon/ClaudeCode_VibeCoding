@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { useBookmarks } from "@/contexts/BookmarkContext";
+import { useFolders } from "@/contexts/FolderContext";
 
 export default function EditFolderButton({
   folderId,
@@ -45,7 +45,7 @@ function EditFolderModal({
   folderName: string;
   onClose: () => void;
 }) {
-  const { updateFolder } = useBookmarks();
+  const { updateFolder } = useFolders();
   const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {

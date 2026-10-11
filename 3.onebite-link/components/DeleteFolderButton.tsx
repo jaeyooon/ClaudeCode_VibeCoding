@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { usePathname, useRouter } from "next/navigation";
-import { useBookmarks } from "@/contexts/BookmarkContext";
+import { useFolders } from "@/contexts/FolderContext";
 
 export default function DeleteFolderButton({
   folderId,
@@ -48,7 +48,7 @@ function DeleteFolderModal({
 }) {
   const router = useRouter();
   const pathname = usePathname();
-  const { deleteFolder } = useBookmarks();
+  const { deleteFolder } = useFolders();
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {

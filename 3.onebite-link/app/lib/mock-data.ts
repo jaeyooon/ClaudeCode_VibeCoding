@@ -10,7 +10,8 @@ export type BookmarkLink = {
   description: string;
   url: string;
   folderId: string;
-  accentColor: string;
+  accentColor?: string;
+  thumbnail?: string;
 };
 
 export const folders: Folder[] = [

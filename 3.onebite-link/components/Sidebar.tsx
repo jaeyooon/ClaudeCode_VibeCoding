@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useBookmarks } from "@/contexts/BookmarkContext";
+import { useFolders } from "@/contexts/FolderContext";
 import DeleteFolderButton from "@/components/DeleteFolderButton";
 import EditFolderButton from "@/components/EditFolderButton";
 
@@ -10,7 +10,7 @@ export default function Sidebar({
 }: {
   activeFolderId?: string;
 }) {
-  const { folders } = useBookmarks();
+  const { folders } = useFolders();
 
   return (
     <aside className="w-56 shrink-0 border-r border-[var(--border)] bg-[var(--background)] px-3 py-6">
