@@ -79,6 +79,23 @@ select {
   color: var(--error);
 }
 
+/* 링크 카드 삭제 버튼: 카드에 마우스를 올리거나 키보드 포커스 시에만 표시 */
+.link-delete-btn {
+  opacity: 0;
+  transition:
+    opacity 0.15s ease,
+    color 0.15s ease;
+}
+
+.link-card:hover .link-delete-btn,
+.link-card:focus-within .link-delete-btn {
+  opacity: 1;
+}
+
+.link-delete-btn:hover {
+  color: var(--error);
+}
+
 .input-field:focus {
   border-color: var(--accent);
   outline: none;
