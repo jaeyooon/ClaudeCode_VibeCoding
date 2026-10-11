@@ -22,7 +22,7 @@ export default function DeleteFolderButton({
         onClick={() => setIsOpen(true)}
         aria-label={`${folderName} 폴더 삭제`}
         title="폴더 삭제"
-        className="folder-delete-btn absolute right-1.5 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded text-[var(--text-sub)]"
+        className="folder-delete-btn flex h-6 w-6 items-center justify-center rounded text-[var(--text-sub)]"
       >
         <TrashIcon />
       </button>

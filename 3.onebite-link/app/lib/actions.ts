@@ -27,6 +27,35 @@ export async function createFolder(
   return { ok: true };
 }
 
+export type UpdateFolderState = {
+  ok: boolean;
+  error?: string;
+};
+
+export async function updateFolder(
+  _prevState: UpdateFolderState,
+  formData: FormData,
+): Promise<UpdateFolderState> {
+  const folderId = String(formData.get("folderId") ?? "");
+  const name = String(formData.get("name") ?? "").trim();
+
+  const folder = folders.find((folder) => folder.id === folderId);
+  if (!folder) {
+    return { ok: false, error: "존재하지 않는 폴더입니다." };
+  }
+  if (!name) {
+    return { ok: false, error: "폴더 이름을 입력해주세요." };
+  }
+  if (folders.some((other) => other.id !== folderId && other.name === name)) {
+    return { ok: false, error: "이미 같은 이름의 폴더가 있습니다." };
+  }
+
+  folder.name = name;
+
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
 export async function deleteFolder(folderId: string): Promise<void> {
   const folderIndex = folders.findIndex((folder) => folder.id === folderId);
   if (folderIndex === -1) return;

@@ -58,18 +58,20 @@ select {
   background: var(--error-hover);
 }
 
-/* 사이드바 폴더 삭제 버튼: 폴더에 마우스를 올리거나 키보드 포커스 시에만 표시 */
-.folder-delete-btn {
+/* 사이드바 폴더 수정/삭제 버튼: 폴더에 마우스를 올리거나 키보드 포커스 시에만 표시 */
+.folder-actions {
   opacity: 0;
-  transition:
-    opacity 0.15s ease,
-    background-color 0.15s ease,
-    color 0.15s ease;
+  transition: opacity 0.15s ease;
 }
 
-.folder-item:hover .folder-delete-btn,
-.folder-delete-btn:focus-visible {
+.folder-item:hover .folder-actions,
+.folder-actions:focus-within {
   opacity: 1;
+}
+
+.folder-edit-btn:hover {
+  background: var(--border);
+  color: var(--text);
 }
 
 .folder-delete-btn:hover {

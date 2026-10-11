@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { folders } from "@/app/lib/mock-data";
 import DeleteFolderButton from "@/components/DeleteFolderButton";
+import EditFolderButton from "@/components/EditFolderButton";
 
 export default function Sidebar({
   activeFolderId,
@@ -32,16 +33,22 @@ export default function Sidebar({
                   aria-current={isActive ? "true" : undefined}
                   className={
                     isActive
-                      ? "block truncate rounded-md bg-[var(--hover-bg)] py-2 pl-3 pr-9 text-left text-sm font-medium text-[var(--accent)]"
-                      : "nav-item block truncate rounded-md py-2 pl-3 pr-9 text-left text-sm text-[var(--text)]"
+                      ? "block truncate rounded-md bg-[var(--hover-bg)] py-2 pl-3 pr-16 text-left text-sm font-medium text-[var(--accent)]"
+                      : "nav-item block truncate rounded-md py-2 pl-3 pr-16 text-left text-sm text-[var(--text)]"
                   }
                 >
                   {folder.name}
                 </Link>
-                <DeleteFolderButton
-                  folderId={folder.id}
-                  folderName={folder.name}
-                />
+                <div className="folder-actions absolute right-1.5 top-1/2 flex -translate-y-1/2 items-center gap-0.5">
+                  <EditFolderButton
+                    folderId={folder.id}
+                    folderName={folder.name}
+                  />
+                  <DeleteFolderButton
+                    folderId={folder.id}
+                    folderName={folder.name}
+                  />
+                </div>
               </div>
             );
           })}
