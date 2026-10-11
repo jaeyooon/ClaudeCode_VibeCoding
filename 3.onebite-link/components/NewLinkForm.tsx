@@ -1,6 +1,10 @@
-import { folders } from "@/app/lib/mock-data";
+"use client";
+
+import { useBookmarks } from "@/contexts/BookmarkContext";
 
 export default function NewLinkForm() {
+  const { folders } = useBookmarks();
+
   return (
     <section className="flex flex-1 justify-center px-8 py-10">
       <form className="flex w-full max-w-lg flex-col gap-5 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-8">

@@ -1,5 +1,7 @@
+"use client";
+
 import Link from "next/link";
-import { folders } from "@/app/lib/mock-data";
+import { useBookmarks } from "@/contexts/BookmarkContext";
 import DeleteFolderButton from "@/components/DeleteFolderButton";
 import EditFolderButton from "@/components/EditFolderButton";
 
@@ -8,6 +10,8 @@ export default function Sidebar({
 }: {
   activeFolderId?: string;
 }) {
+  const { folders } = useBookmarks();
+
   return (
     <aside className="w-56 shrink-0 border-r border-[var(--border)] bg-[var(--background)] px-3 py-6">
       <nav className="flex flex-col gap-0.5">

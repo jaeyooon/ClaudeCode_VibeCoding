@@ -1,7 +1,10 @@
-import { links } from "@/app/lib/mock-data";
+"use client";
+
+import { useBookmarks } from "@/contexts/BookmarkContext";
 import LinkCard from "@/components/LinkCard";
 
 export default function LinkGrid({ folderId }: { folderId?: string }) {
+  const { links } = useBookmarks();
   const visibleLinks = folderId
     ? links.filter((link) => link.folderId === folderId)
     : links;

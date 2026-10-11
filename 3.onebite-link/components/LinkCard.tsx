@@ -1,7 +1,10 @@
+"use client";
+
 import type { BookmarkLink } from "@/app/lib/mock-data";
-import { folders } from "@/app/lib/mock-data";
+import { useBookmarks } from "@/contexts/BookmarkContext";
 
 export default function LinkCard({ link }: { link: BookmarkLink }) {
+  const { folders } = useBookmarks();
   const folder = folders.find((folder) => folder.id === link.folderId);
 
   return (

@@ -1,10 +1,8 @@
 "use client";
 
-import { useActionState, useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { updateFolder, type UpdateFolderState } from "@/app/lib/actions";
-
-const initialState: UpdateFolderState = { ok: false };
+import { useBookmarks } from "@/contexts/BookmarkContext";
 
 export default function EditFolderButton({
   folderId,
@@ -47,14 +45,16 @@ function EditFolderModal({
   folderName: string;
   onClose: () => void;
 }) {
-  const [state, formAction, isPending] = useActionState(
-    updateFolder,
-    initialState,
-  );
+  const { updateFolder } = useBookmarks();
+  const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (state.ok) onClose();
-  }, [state, onClose]);
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const result = updateFolder(folderId, String(formData.get("name") ?? ""));
+    if (result) setError(result);
+    else onClose();
+  };
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -70,7 +70,7 @@ function EditFolderModal({
       onClick={onClose}
     >
       <form
-        action={formAction}
+        onSubmit={handleSubmit}
         role="dialog"
         aria-modal="true"
         aria-labelledby="edit-folder-title"
@@ -83,8 +83,6 @@ function EditFolderModal({
         >
           폴더 이름 수정
         </h2>
-
-        <input type="hidden" name="folderId" value={folderId} />
 
         <div className="flex flex-col gap-1.5">
           <label
@@ -102,13 +100,13 @@ function EditFolderModal({
             onFocus={(event) => event.currentTarget.select()}
             required
             maxLength={30}
-            aria-invalid={state.error ? true : undefined}
+            aria-invalid={error ? true : undefined}
             className={`input-field rounded-md border px-3 py-2 text-sm text-[var(--text)] outline-none placeholder:text-[var(--placeholder)] ${
-              state.error ? "border-[var(--error)]" : "border-[var(--border)]"
+              error ? "border-[var(--error)]" : "border-[var(--border)]"
             }`}
           />
-          {state.error && (
-            <p className="text-xs text-[var(--error)]">{state.error}</p>
+          {error && (
+            <p className="text-xs text-[var(--error)]">{error}</p>
           )}
         </div>
 
@@ -122,8 +120,7 @@ function EditFolderModal({
           </button>
           <button
             type="submit"
-            disabled={isPending}
-            className="btn-primary rounded-md bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-40"
+            className="btn-primary rounded-md bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white"
           >
             저장
           </button>

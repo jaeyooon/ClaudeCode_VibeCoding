@@ -1,9 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useState, useTransition } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { usePathname, useRouter } from "next/navigation";
-import { deleteFolder } from "@/app/lib/actions";
+import { useBookmarks } from "@/contexts/BookmarkContext";
 
 export default function DeleteFolderButton({
   folderId,
@@ -48,7 +48,7 @@ function DeleteFolderModal({
 }) {
   const router = useRouter();
   const pathname = usePathname();
-  const [isPending, startTransition] = useTransition();
+  const { deleteFolder } = useBookmarks();
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -59,12 +59,10 @@ function DeleteFolderModal({
   }, [onClose]);
 
   const handleDelete = () => {
-    startTransition(async () => {
-      await deleteFolder(folderId);
-      // 보고 있던 폴더를 삭제했다면 전체 목록으로 이동
-      if (pathname === `/folder/${folderId}`) router.replace("/");
-      onClose();
-    });
+    deleteFolder(folderId);
+    // 보고 있던 폴더를 삭제했다면 전체 목록으로 이동
+    if (pathname === `/folder/${folderId}`) router.replace("/");
+    onClose();
   };
 
   return createPortal(
@@ -105,8 +103,7 @@ function DeleteFolderModal({
           <button
             type="button"
             onClick={handleDelete}
-            disabled={isPending}
-            className="btn-danger rounded-md bg-[var(--error)] px-4 py-2 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-40"
+            className="btn-danger rounded-md bg-[var(--error)] px-4 py-2 text-sm font-medium text-white"
           >
             삭제
           </button>
