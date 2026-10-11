@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { folders } from "@/app/lib/mock-data";
+import DeleteFolderButton from "@/components/DeleteFolderButton";
 
 export default function Sidebar({
   activeFolderId,
@@ -25,18 +26,23 @@ export default function Sidebar({
           {folders.map((folder) => {
             const isActive = folder.id === activeFolderId;
             return (
-              <Link
-                key={folder.id}
-                href={`/folder/${folder.id}`}
-                aria-current={isActive ? "true" : undefined}
-                className={
-                  isActive
-                    ? "rounded-md bg-[var(--hover-bg)] px-3 py-2 text-left text-sm font-medium text-[var(--accent)]"
-                    : "nav-item rounded-md px-3 py-2 text-left text-sm text-[var(--text)]"
-                }
-              >
-                {folder.name}
-              </Link>
+              <div key={folder.id} className="folder-item relative">
+                <Link
+                  href={`/folder/${folder.id}`}
+                  aria-current={isActive ? "true" : undefined}
+                  className={
+                    isActive
+                      ? "block truncate rounded-md bg-[var(--hover-bg)] py-2 pl-3 pr-9 text-left text-sm font-medium text-[var(--accent)]"
+                      : "nav-item block truncate rounded-md py-2 pl-3 pr-9 text-left text-sm text-[var(--text)]"
+                  }
+                >
+                  {folder.name}
+                </Link>
+                <DeleteFolderButton
+                  folderId={folder.id}
+                  folderName={folder.name}
+                />
+              </div>
             );
           })}
         </div>

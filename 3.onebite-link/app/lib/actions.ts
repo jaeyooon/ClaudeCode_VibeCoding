@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { folders } from "@/app/lib/mock-data";
+import { folders, links } from "@/app/lib/mock-data";
 
 export type CreateFolderState = {
   ok: boolean;
@@ -25,4 +25,18 @@ export async function createFolder(
 
   revalidatePath("/", "layout");
   return { ok: true };
+}
+
+export async function deleteFolder(folderId: string): Promise<void> {
+  const folderIndex = folders.findIndex((folder) => folder.id === folderId);
+  if (folderIndex === -1) return;
+
+  folders.splice(folderIndex, 1);
+
+  // 삭제된 폴더에 속한 링크도 함께 제거
+  for (let i = links.length - 1; i >= 0; i--) {
+    if (links[i].folderId === folderId) links.splice(i, 1);
+  }
+
+  revalidatePath("/", "layout");
 }
