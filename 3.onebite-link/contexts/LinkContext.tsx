@@ -9,6 +9,10 @@ import { links as initialLinks, type BookmarkLink } from "@/app/lib/mock-data";
 type LinkContextValue = {
   links: BookmarkLink[];
   addLink: (link: Omit<BookmarkLink, "id">) => void;
+  updateLink: (
+    linkId: string,
+    changes: Pick<BookmarkLink, "folderId" | "title" | "description">,
+  ) => void;
   deleteLink: (linkId: string) => void;
   /** 특정 폴더에 속한 링크를 모두 제거 (폴더 삭제 시 사용) */
   removeLinksInFolder: (folderId: string) => void;
@@ -24,6 +28,15 @@ export function LinkProvider({ children }: { children: React.ReactNode }) {
     setLinks((prev) => [{ ...link, id: crypto.randomUUID() }, ...prev]);
   };
 
+  const updateLink = (
+    linkId: string,
+    changes: Pick<BookmarkLink, "folderId" | "title" | "description">,
+  ) => {
+    setLinks((prev) =>
+      prev.map((link) => (link.id === linkId ? { ...link, ...changes } : link)),
+    );
+  };
+
   const deleteLink = (linkId: string) => {
     setLinks((prev) => prev.filter((link) => link.id !== linkId));
   };
@@ -33,7 +46,9 @@ export function LinkProvider({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <LinkContext value={{ links, addLink, deleteLink, removeLinksInFolder }}>
+    <LinkContext
+      value={{ links, addLink, updateLink, deleteLink, removeLinksInFolder }}
+    >
       {children}
     </LinkContext>
   );

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useFolders } from "@/contexts/FolderContext";
+import PencilIcon from "@/components/PencilIcon";
 
 export default function EditFolderButton({
   folderId,
@@ -128,24 +129,5 @@ function EditFolderModal({
       </form>
     </div>,
     document.body,
-  );
-}
-
-function PencilIcon() {
-  return (
-    <svg
-      aria-hidden
-      width="14"
-      height="14"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M17 3a2.85 2.85 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
-      <path d="m15 5 4 4" />
-    </svg>
   );
 }

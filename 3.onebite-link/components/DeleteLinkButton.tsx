@@ -22,7 +22,7 @@ export default function DeleteLinkButton({
         onClick={() => setIsOpen(true)}
         aria-label={`${linkTitle} 링크 삭제`}
         title="링크 삭제"
-        className="link-delete-btn absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--text-sub)]"
+        className="link-delete-btn flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--text-sub)]"
       >
         <TrashIcon />
       </button>

@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { BookmarkLink } from "@/app/lib/mock-data";
 import { useFolders } from "@/contexts/FolderContext";
 import DeleteLinkButton from "@/components/DeleteLinkButton";
+import EditLinkButton from "@/components/EditLinkButton";
 
 export default function LinkCard({ link }: { link: BookmarkLink }) {
   const { folders } = useFolders();
@@ -15,7 +16,7 @@ export default function LinkCard({ link }: { link: BookmarkLink }) {
   const displayUrl = href.replace(/^https?:\/\//i, "").replace(/\/$/, "");
 
   return (
-    // 카드 전체가 <a>라 버튼을 안에 넣을 수 없어서, 감싸는 div 위에 삭제 버튼을 겹쳐 배치
+    // 카드 전체가 <a>라 버튼을 안에 넣을 수 없어서, 감싸는 div 위에 수정/삭제 버튼을 겹쳐 배치
     <div className="link-card relative flex flex-col">
       <a
         href={href}
@@ -52,7 +53,10 @@ export default function LinkCard({ link }: { link: BookmarkLink }) {
           </span>
         </div>
       </a>
-      <DeleteLinkButton linkId={link.id} linkTitle={link.title} />
+      <div className="link-card-actions absolute right-2 top-2 flex items-center gap-1">
+        <EditLinkButton link={link} />
+        <DeleteLinkButton linkId={link.id} linkTitle={link.title} />
+      </div>
     </div>
   );
 }
