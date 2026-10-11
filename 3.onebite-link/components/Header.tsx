@@ -1,4 +1,5 @@
 import Link from "next/link";
+import NewFolderButton from "@/components/NewFolderButton";
 
 export default function Header() {
   return (
@@ -6,12 +7,15 @@ export default function Header() {
       <span className="text-base font-semibold text-[var(--text)]">
         한입 링크
       </span>
-      <Link
-        href="/new"
-        className="btn-primary flex items-center gap-1.5 rounded-md bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white"
-      >
-        <span aria-hidden>+</span>새 링크
-      </Link>
+      <div className="flex items-center gap-2">
+        <NewFolderButton />
+        <Link
+          href="/new"
+          className="btn-primary flex items-center gap-1.5 rounded-md bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white"
+        >
+          <span aria-hidden>+</span>새 링크
+        </Link>
+      </div>
     </header>
   );
 }
