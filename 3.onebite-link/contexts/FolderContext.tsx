@@ -5,8 +5,7 @@ import type { Folder } from "@/app/lib/mock-data";
 import { useLinks } from "@/contexts/LinkContext";
 import { createClient } from "@/utils/supabase/client";
 
-// 폴더 목록·추가·이름 수정은 Supabase folders 테이블을 사용한다.
-// 삭제는 아직 브라우저 메모리(React 상태)에만 반영된다.
+// 폴더 데이터(목록·추가·이름 수정·삭제)는 Supabase folders 테이블을 사용한다.
 // 폴더 삭제 시 링크도 함께 지워야 하므로 LinkProvider 안쪽에 둬야 한다.
 
 const supabase = createClient();
@@ -17,7 +16,8 @@ type FolderContextValue = {
   createFolder: (name: string) => Promise<string | null>;
   /** 성공하면 null, 실패하면 에러 메시지를 반환 */
   updateFolder: (folderId: string, name: string) => Promise<string | null>;
-  deleteFolder: (folderId: string) => void;
+  /** 성공하면 null, 실패하면 에러 메시지를 반환 */
+  deleteFolder: (folderId: string) => Promise<string | null>;
 };
 
 const FolderContext = createContext<FolderContextValue | null>(null);
@@ -89,10 +89,17 @@ export function FolderProvider({ children }: { children: React.ReactNode }) {
     return null;
   };
 
-  const deleteFolder = (folderId: string) => {
+  const deleteFolder = async (folderId: string) => {
+    const { error } = await supabase
+      .from("folders")
+      .delete()
+      .eq("id", Number(folderId));
+    if (error) return "폴더를 삭제하지 못했습니다. 다시 시도해주세요.";
+
     setFolders((prev) => prev.filter((folder) => folder.id !== folderId));
     // 삭제된 폴더에 속한 링크도 함께 제거
     removeLinksInFolder(folderId);
+    return null;
   };
 
   return (

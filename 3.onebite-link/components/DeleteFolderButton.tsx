@@ -59,8 +59,14 @@ function DeleteFolderModal({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [onClose]);
 
-  const handleDelete = () => {
-    deleteFolder(folderId);
+  const [error, setError] = useState<string | null>(null);
+
+  const handleDelete = async () => {
+    const result = await deleteFolder(folderId);
+    if (result) {
+      setError(result);
+      return;
+    }
     // 보고 있던 폴더를 삭제했다면 전체 목록으로 이동
     if (pathname === `/folder/${folderId}`) router.replace("/");
     onClose();
@@ -90,6 +96,7 @@ function DeleteFolderModal({
             <span className="font-medium text-[var(--text)]">{folderName}</span>{" "}
             폴더와 안에 있는 링크가 모두 삭제되며, 되돌릴 수 없습니다.
           </p>
+          {error && <p className="text-xs text-[var(--error)]">{error}</p>}
         </div>
 
         <div className="flex justify-end gap-2">
