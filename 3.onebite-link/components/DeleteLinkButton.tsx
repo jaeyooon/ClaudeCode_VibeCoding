@@ -52,8 +52,11 @@ function DeleteLinkModal({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [onClose]);
 
-  const handleDelete = () => {
-    deleteLink(linkId);
+  const [error, setError] = useState<string | null>(null);
+
+  const handleDelete = async () => {
+    const result = await deleteLink(linkId);
+    if (result) return setError(result);
     onClose();
   };
 
@@ -81,6 +84,7 @@ function DeleteLinkModal({
             <span className="font-medium text-[var(--text)]">{linkTitle}</span>{" "}
             링크가 삭제되며, 되돌릴 수 없습니다.
           </p>
+          {error && <p className="text-xs text-[var(--error)]">{error}</p>}
         </div>
 
         <div className="flex justify-end gap-2">
