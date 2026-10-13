@@ -49,10 +49,13 @@ function EditFolderModal({
   const { updateFolder } = useFolders();
   const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
-    const result = updateFolder(folderId, String(formData.get("name") ?? ""));
+    const result = await updateFolder(
+      folderId,
+      String(formData.get("name") ?? ""),
+    );
     if (result) setError(result);
     else onClose();
   };

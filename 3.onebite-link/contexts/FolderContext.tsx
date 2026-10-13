@@ -5,8 +5,8 @@ import type { Folder } from "@/app/lib/mock-data";
 import { useLinks } from "@/contexts/LinkContext";
 import { createClient } from "@/utils/supabase/client";
 
-// 폴더 목록과 폴더 추가는 Supabase folders 테이블을 사용한다.
-// 수정·삭제는 아직 브라우저 메모리(React 상태)에만 반영된다.
+// 폴더 목록·추가·이름 수정은 Supabase folders 테이블을 사용한다.
+// 삭제는 아직 브라우저 메모리(React 상태)에만 반영된다.
 // 폴더 삭제 시 링크도 함께 지워야 하므로 LinkProvider 안쪽에 둬야 한다.
 
 const supabase = createClient();
@@ -16,7 +16,7 @@ type FolderContextValue = {
   /** 성공하면 null, 실패하면 에러 메시지를 반환 */
   createFolder: (name: string) => Promise<string | null>;
   /** 성공하면 null, 실패하면 에러 메시지를 반환 */
-  updateFolder: (folderId: string, name: string) => string | null;
+  updateFolder: (folderId: string, name: string) => Promise<string | null>;
   deleteFolder: (folderId: string) => void;
 };
 
@@ -70,10 +70,16 @@ export function FolderProvider({ children }: { children: React.ReactNode }) {
     return null;
   };
 
-  const updateFolder = (folderId: string, rawName: string) => {
+  const updateFolder = async (folderId: string, rawName: string) => {
     const name = rawName.trim();
     const error = validateName(name, folderId);
     if (error) return error;
+
+    const { error: updateError } = await supabase
+      .from("folders")
+      .update({ name })
+      .eq("id", Number(folderId));
+    if (updateError) return "폴더 이름을 수정하지 못했습니다. 다시 시도해주세요.";
 
     setFolders((prev) =>
       prev.map((folder) =>
