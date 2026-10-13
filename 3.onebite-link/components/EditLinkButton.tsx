@@ -46,7 +46,7 @@ function EditLinkModal({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [onClose]);
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
     const folderId = String(formData.get("folderId") ?? "");
@@ -58,7 +58,8 @@ function EditLinkModal({
     }
     if (!title) return setError("제목을 입력해주세요.");
 
-    updateLink(link.id, { folderId, title, description });
+    const result = await updateLink(link.id, { folderId, title, description });
+    if (result) return setError(result);
     onClose();
   };
 

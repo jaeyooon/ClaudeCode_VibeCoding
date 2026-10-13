@@ -4,8 +4,8 @@ import { createContext, useContext, useEffect, useState } from "react";
 import type { BookmarkLink } from "@/app/lib/mock-data";
 import { createClient } from "@/utils/supabase/client";
 
-// 링크 목록과 링크 추가는 Supabase links 테이블을 사용한다.
-// 수정·삭제는 아직 브라우저 메모리(React 상태)에만 반영된다.
+// 링크 목록·추가·수정은 Supabase links 테이블을 사용한다.
+// 삭제는 아직 브라우저 메모리(React 상태)에만 반영된다.
 
 const supabase = createClient();
 
@@ -33,10 +33,11 @@ type LinkContextValue = {
   links: BookmarkLink[];
   /** 성공하면 null, 실패하면 에러 메시지를 반환 */
   addLink: (link: Omit<BookmarkLink, "id">) => Promise<string | null>;
+  /** 성공하면 null, 실패하면 에러 메시지를 반환 */
   updateLink: (
     linkId: string,
     changes: Pick<BookmarkLink, "folderId" | "title" | "description">,
-  ) => void;
+  ) => Promise<string | null>;
   deleteLink: (linkId: string) => void;
   /** 특정 폴더에 속한 링크를 모두 제거 (폴더 삭제 시 사용) */
   removeLinksInFolder: (folderId: string) => void;
@@ -82,13 +83,27 @@ export function LinkProvider({ children }: { children: React.ReactNode }) {
     return null;
   };
 
-  const updateLink = (
+  const updateLink = async (
     linkId: string,
     changes: Pick<BookmarkLink, "folderId" | "title" | "description">,
   ) => {
+    const { data, error } = await supabase
+      .from("links")
+      .update({
+        folder_id: Number(changes.folderId),
+        title: changes.title,
+        description: changes.description,
+      })
+      .eq("id", Number(linkId))
+      .select(LINK_COLUMNS)
+      .single();
+    if (error) return "링크를 수정하지 못했습니다. 다시 시도해주세요.";
+
+    const updated = toBookmarkLink(data as LinkRow);
     setLinks((prev) =>
-      prev.map((link) => (link.id === linkId ? { ...link, ...changes } : link)),
+      prev.map((link) => (link.id === linkId ? updated : link)),
     );
+    return null;
   };
 
   const deleteLink = (linkId: string) => {
