@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useFolders } from "@/contexts/FolderContext";
 
@@ -25,13 +25,25 @@ export default function NewFolderButton() {
 function NewFolderModal({ onClose }: { onClose: () => void }) {
   const { createFolder } = useFolders();
   const [error, setError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  // 상태 반영 전에 연속으로 들어오는 제출까지 막기 위한 즉시 잠금
+  const submittingRef = useRef(false);
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (submittingRef.current) return;
+    submittingRef.current = true;
+    setIsSubmitting(true);
+
     const formData = new FormData(event.currentTarget);
-    const result = createFolder(String(formData.get("name") ?? ""));
-    if (result) setError(result);
-    else onClose();
+    const result = await createFolder(String(formData.get("name") ?? ""));
+    if (result) {
+      setError(result);
+      submittingRef.current = false;
+      setIsSubmitting(false);
+    } else {
+      onClose();
+    }
   };
 
   useEffect(() => {
@@ -97,9 +109,10 @@ function NewFolderModal({ onClose }: { onClose: () => void }) {
           </button>
           <button
             type="submit"
-            className="btn-primary rounded-md bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white"
+            disabled={isSubmitting}
+            className="btn-primary rounded-md bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-50"
           >
-            저장
+            {isSubmitting ? "저장 중..." : "저장"}
           </button>
         </div>
       </form>

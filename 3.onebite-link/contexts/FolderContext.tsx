@@ -1,17 +1,20 @@
 "use client";
 
-import { createContext, useContext, useState } from "react";
-import { folders as initialFolders, type Folder } from "@/app/lib/mock-data";
+import { createContext, useContext, useEffect, useState } from "react";
+import type { Folder } from "@/app/lib/mock-data";
 import { useLinks } from "@/contexts/LinkContext";
+import { createClient } from "@/utils/supabase/client";
 
-// 폴더 데이터는 브라우저 메모리(React 상태)에만 저장된다.
-// 페이지 이동 중에는 유지되고, 새로고침하면 mock-data 초기값으로 돌아간다.
+// 폴더 목록과 폴더 추가는 Supabase folders 테이블을 사용한다.
+// 수정·삭제는 아직 브라우저 메모리(React 상태)에만 반영된다.
 // 폴더 삭제 시 링크도 함께 지워야 하므로 LinkProvider 안쪽에 둬야 한다.
+
+const supabase = createClient();
 
 type FolderContextValue = {
   folders: Folder[];
   /** 성공하면 null, 실패하면 에러 메시지를 반환 */
-  createFolder: (name: string) => string | null;
+  createFolder: (name: string) => Promise<string | null>;
   /** 성공하면 null, 실패하면 에러 메시지를 반환 */
   updateFolder: (folderId: string, name: string) => string | null;
   deleteFolder: (folderId: string) => void;
@@ -20,8 +23,25 @@ type FolderContextValue = {
 const FolderContext = createContext<FolderContextValue | null>(null);
 
 export function FolderProvider({ children }: { children: React.ReactNode }) {
-  const [folders, setFolders] = useState(initialFolders);
+  const [folders, setFolders] = useState<Folder[]>([]);
   const { removeLinksInFolder } = useLinks();
+
+  useEffect(() => {
+    const fetchFolders = async () => {
+      const { data, error } = await supabase
+        .from("folders")
+        .select("id, name")
+        .order("created_at", { ascending: true });
+      if (error) {
+        console.error("폴더 목록을 불러오지 못했습니다.", error);
+        return;
+      }
+      setFolders(
+        data.map((folder) => ({ id: String(folder.id), name: folder.name, count: 0 })),
+      );
+    };
+    fetchFolders();
+  }, []);
 
   const validateName = (name: string, excludeId?: string) => {
     if (!name) return "폴더 이름을 입력해주세요.";
@@ -31,14 +51,21 @@ export function FolderProvider({ children }: { children: React.ReactNode }) {
     return null;
   };
 
-  const createFolder = (rawName: string) => {
+  const createFolder = async (rawName: string) => {
     const name = rawName.trim();
     const error = validateName(name);
     if (error) return error;
 
+    const { data, error: insertError } = await supabase
+      .from("folders")
+      .insert({ name })
+      .select("id, name")
+      .single();
+    if (insertError) return "폴더를 추가하지 못했습니다. 다시 시도해주세요.";
+
     setFolders((prev) => [
       ...prev,
-      { id: crypto.randomUUID(), name, count: 0 },
+      { id: String(data.id), name: data.name, count: 0 },
     ]);
     return null;
   };
