@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { OpenGraphData } from "@/app/api/og/route";
 import { useFolders } from "@/contexts/FolderContext";
@@ -12,9 +12,12 @@ export default function NewLinkForm() {
   const { addLink } = useLinks();
   const [error, setError] = useState<string | null>(null);
   const [isPending, setIsPending] = useState(false);
+  // 상태 반영 전에 연속으로 들어오는 제출까지 막기 위한 즉시 잠금
+  const submittingRef = useRef(false);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (submittingRef.current) return;
     const formData = new FormData(event.currentTarget);
     const url = String(formData.get("url") ?? "").trim();
     const folderId = String(formData.get("folder") ?? "");
@@ -23,29 +26,35 @@ export default function NewLinkForm() {
     if (!folderId) return setError("폴더를 선택해주세요.");
 
     setError(null);
+    submittingRef.current = true;
     setIsPending(true);
+
+    const fail = (message: string) => {
+      setError(message);
+      submittingRef.current = false;
+      setIsPending(false);
+    };
+
     try {
       // 오픈 그래프 API로 제목, 설명, 썸네일, 링크 주소를 수집
       const res = await fetch(`/api/og?url=${encodeURIComponent(url)}`);
       const data = await res.json();
-      if (!res.ok) {
-        setError(data.error ?? "링크 정보를 가져오지 못했습니다.");
-        return;
-      }
+      if (!res.ok) return fail(data.error ?? "링크 정보를 가져오지 못했습니다.");
 
       const og = data as OpenGraphData;
-      addLink({
+      const saveError = await addLink({
         folderId,
         url: og.url,
         title: og.title,
         description: og.description,
         thumbnail: og.thumbnail ?? undefined,
       });
+      if (saveError) return fail(saveError);
+
+      // 성공 시에는 페이지를 떠날 때까지 버튼을 잠근 채로 둔다
       router.push("/");
     } catch {
-      setError("링크 정보를 가져오지 못했습니다. 잠시 후 다시 시도해주세요.");
-    } finally {
-      setIsPending(false);
+      fail("링크 정보를 가져오지 못했습니다. 잠시 후 다시 시도해주세요.");
     }
   };
 
