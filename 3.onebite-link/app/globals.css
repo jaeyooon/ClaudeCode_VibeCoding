@@ -99,6 +99,11 @@ textarea {
   color: var(--error);
 }
 
+/* 사이드바 로그아웃 버튼: 호버 시 글자(아이콘 포함)를 에러 색으로 */
+.logout-btn:not(:disabled):hover {
+  color: var(--error);
+}
+
 /* 텍스트 링크: 평소에는 밑줄 없이, 호버 시에만 밑줄 표시 */
 .text-link:hover {
   text-decoration: underline;

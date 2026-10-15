@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useFolders } from "@/contexts/FolderContext";
 import DeleteFolderButton from "@/components/DeleteFolderButton";
 import EditFolderButton from "@/components/EditFolderButton";
+import LogoutButton from "@/components/LogoutButton";
 
 export default function Sidebar({
   activeFolderId,
@@ -13,8 +14,9 @@ export default function Sidebar({
   const { folders } = useFolders();
 
   return (
-    <aside className="w-56 shrink-0 border-r border-[var(--border)] bg-[var(--background)] px-3 py-6">
-      <nav className="flex flex-col gap-0.5">
+    // 헤더(h-12) 아래 화면 높이에 고정해 로그아웃 버튼이 항상 사이드바 최하단에 보이게 한다
+    <aside className="sticky top-12 flex h-[calc(100vh-3rem)] w-56 shrink-0 flex-col border-r border-[var(--border)] bg-[var(--background)] px-3 py-6">
+      <nav className="flex flex-1 flex-col gap-0.5 overflow-y-auto">
         <Link
           href="/"
           aria-current={activeFolderId ? undefined : "true"}
@@ -58,6 +60,10 @@ export default function Sidebar({
           })}
         </div>
       </nav>
+
+      <div className="mt-4 border-t border-[var(--border)] pt-4">
+        <LogoutButton />
+      </div>
     </aside>
   );
 }

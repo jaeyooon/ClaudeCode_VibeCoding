@@ -129,7 +129,7 @@ export default function LoginForm() {
           disabled={!isFilled || isPending}
           className="btn-primary mt-2 rounded-md bg-[var(--accent)] px-4 py-2.5 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-40"
         >
-          {isPending ? "로그인하는 중..." : "로그인"}
+          로그인
         </button>
 
         <p className="text-center text-sm text-[var(--text-sub)]">

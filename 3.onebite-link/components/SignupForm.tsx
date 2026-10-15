@@ -157,7 +157,7 @@ export default function SignupForm() {
           disabled={!isFilled || isPending}
           className="btn-primary mt-2 rounded-md bg-[var(--accent)] px-4 py-2.5 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-40"
         >
-          {isPending ? "가입하는 중..." : "회원가입"}
+          회원가입
         </button>
 
         <p className="text-center text-sm text-[var(--text-sub)]">
