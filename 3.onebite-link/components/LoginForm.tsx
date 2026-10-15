@@ -132,6 +132,13 @@ export default function LoginForm() {
           로그인
         </button>
 
+        <Link
+          href="/forgot-password"
+          className="text-link self-center text-sm text-[var(--text-sub)]"
+        >
+          비밀번호를 잊으셨나요?
+        </Link>
+
         <p className="text-center text-sm text-[var(--text-sub)]">
           아직 계정이 없으신가요?{" "}
           <Link
