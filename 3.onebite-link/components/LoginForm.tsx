@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Toast from "@/components/Toast";
@@ -20,13 +21,21 @@ const LOGIN_ERROR_MESSAGES: Record<string, string> = {
 const DEFAULT_ERROR_MESSAGE =
   "로그인에 실패했습니다. 잠시 후 다시 시도해주세요.";
 
-export default function LoginForm() {
+const OAUTH_ERROR_MESSAGE =
+  "카카오 로그인에 실패했습니다. 잠시 후 다시 시도해주세요.";
+
+export default function LoginForm({
+  oauthFailed = false,
+}: {
+  /** 소셜 로그인 처리에 실패해 돌아온 경우 true */
+  oauthFailed?: boolean;
+}) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   // 같은 메시지가 연달아 나와도 토스트가 다시 뜨도록 id를 함께 둔다
   const [toast, setToast] = useState<{ id: number; message: string } | null>(
-    null,
+    oauthFailed ? { id: 0, message: OAUTH_ERROR_MESSAGE } : null,
   );
   const [isPending, setIsPending] = useState(false);
   // 상태 반영 전에 연속으로 들어오는 제출까지 막기 위한 즉시 잠금
@@ -67,6 +76,33 @@ export default function LoginForm() {
       router.push("/");
     } catch {
       fail(DEFAULT_ERROR_MESSAGE);
+    }
+  };
+
+  const handleKakaoLogin = async () => {
+    if (submittingRef.current) return;
+
+    submittingRef.current = true;
+    setIsPending(true);
+
+    const fail = () => {
+      showToast(OAUTH_ERROR_MESSAGE);
+      submittingRef.current = false;
+      setIsPending(false);
+    };
+
+    try {
+      // 카카오 인증을 마치면 콜백에서 인증 코드를 세션으로 바꾼 뒤 인덱스 페이지로 이동한다
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "kakao",
+        options: {
+          redirectTo: `${window.location.origin}/auth/callback?next=/`,
+        },
+      });
+      // 성공 시에는 카카오 인증 페이지로 이동하므로 버튼을 잠근 채로 둔다
+      if (error) fail();
+    } catch {
+      fail();
     }
   };
 
@@ -130,6 +166,21 @@ export default function LoginForm() {
           className="btn-primary mt-2 rounded-md bg-[var(--accent)] px-4 py-2.5 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-40"
         >
           로그인
+        </button>
+
+        <button
+          type="button"
+          onClick={handleKakaoLogin}
+          disabled={isPending}
+          className="btn-kakao -mt-2 overflow-hidden rounded-md disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          <Image
+            src="/kakao_login_large_wide.png"
+            alt="카카오 로그인"
+            width={600}
+            height={90}
+            className="h-auto w-full"
+          />
         </button>
 
         <Link

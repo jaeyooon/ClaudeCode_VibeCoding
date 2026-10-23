@@ -51,6 +51,11 @@ textarea {
   background: var(--accent-hover);
 }
 
+/* 카카오 버튼은 이미지라 배경색 대신 밝기로 hover를 표현한다 */
+.btn-kakao:not(:disabled):hover {
+  filter: brightness(0.95);
+}
+
 .btn-secondary:hover {
   background: var(--hover-bg);
 }
