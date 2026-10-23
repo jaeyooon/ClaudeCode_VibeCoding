@@ -22,15 +22,26 @@ type FolderContextValue = {
 
 const FolderContext = createContext<FolderContextValue | null>(null);
 
-export function FolderProvider({ children }: { children: React.ReactNode }) {
+export function FolderProvider({
+  userId,
+  children,
+}: {
+  /** 현재 로그인된 사용자 id. 로그아웃 상태면 null */
+  userId: string | null;
+  children: React.ReactNode;
+}) {
   const [folders, setFolders] = useState<Folder[]>([]);
   const { removeLinksInFolder } = useLinks();
 
   useEffect(() => {
+    if (!userId) return;
+
     const fetchFolders = async () => {
+      // 현재 사용자의 폴더만 불러온다
       const { data, error } = await supabase
         .from("folders")
         .select("id, name")
+        .eq("user_id", userId)
         .order("created_at", { ascending: true });
       if (error) {
         console.error("폴더 목록을 불러오지 못했습니다.", error);
@@ -41,7 +52,7 @@ export function FolderProvider({ children }: { children: React.ReactNode }) {
       );
     };
     fetchFolders();
-  }, []);
+  }, [userId]);
 
   const validateName = (name: string, excludeId?: string) => {
     if (!name) return "폴더 이름을 입력해주세요.";

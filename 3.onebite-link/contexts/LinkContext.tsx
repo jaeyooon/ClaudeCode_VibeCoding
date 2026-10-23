@@ -45,15 +45,25 @@ type LinkContextValue = {
 
 const LinkContext = createContext<LinkContextValue | null>(null);
 
-export function LinkProvider({ children }: { children: React.ReactNode }) {
+export function LinkProvider({
+  userId,
+  children,
+}: {
+  /** 현재 로그인된 사용자 id. 로그아웃 상태면 null */
+  userId: string | null;
+  children: React.ReactNode;
+}) {
   const [links, setLinks] = useState<BookmarkLink[]>([]);
 
   useEffect(() => {
+    if (!userId) return;
+
     const fetchLinks = async () => {
-      // 최근에 추가한 링크가 맨 앞에 보이도록 최신순으로 불러온다
+      // 현재 사용자의 링크만, 최근에 추가한 링크가 맨 앞에 보이도록 최신순으로 불러온다
       const { data, error } = await supabase
         .from("links")
         .select(LINK_COLUMNS)
+        .eq("user_id", userId)
         .order("created_at", { ascending: false });
       if (error) {
         console.error("링크 목록을 불러오지 못했습니다.", error);
@@ -62,7 +72,7 @@ export function LinkProvider({ children }: { children: React.ReactNode }) {
       setLinks((data as LinkRow[]).map(toBookmarkLink));
     };
     fetchLinks();
-  }, []);
+  }, [userId]);
 
   const addLink = async (link: Omit<BookmarkLink, "id">) => {
     const { data, error } = await supabase
