@@ -160,6 +160,14 @@ export default function SignupForm() {
           회원가입
         </button>
 
+        <p className="-mt-2 text-center text-xs text-[var(--text-sub)]">
+          가입 시{" "}
+          <Link href="/privacy" className="text-link underline">
+            개인정보 처리방침
+          </Link>
+          에 따라 개인정보가 처리됩니다.
+        </p>
+
         <p className="text-center text-sm text-[var(--text-sub)]">
           이미 계정이 있으신가요?{" "}
           <Link

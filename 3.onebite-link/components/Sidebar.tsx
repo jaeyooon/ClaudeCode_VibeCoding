@@ -63,6 +63,12 @@ export default function Sidebar({
 
       <div className="mt-4 border-t border-[var(--border)] pt-4">
         <LogoutButton />
+        <Link
+          href="/privacy"
+          className="text-link mt-1 block px-3 py-1 text-xs text-[var(--text-sub)]"
+        >
+          개인정보 처리방침
+        </Link>
       </div>
     </aside>
   );

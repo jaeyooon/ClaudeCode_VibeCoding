@@ -2,6 +2,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { updateSession } from "@/utils/supabase/middleware";
 
 // 로그인한 사용자만 접근할 수 있는 페이지(인덱스, 폴더별, 새 링크, 비밀번호 재설정)
+// 그 외 페이지(로그인, 회원가입, 비밀번호 찾기, 개인정보 처리방침)는 누구나 접근할 수 있다
 export async function proxy(request: NextRequest) {
   const { response, isLoggedIn } = await updateSession(request);
   if (isLoggedIn) return response;
