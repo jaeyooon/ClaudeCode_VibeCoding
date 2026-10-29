@@ -1,4 +1,11 @@
 import ForgotPasswordForm from "@/components/ForgotPasswordForm";
+import { createPageMetadata } from "@/app/lib/metadata";
+
+export const metadata = createPageMetadata({
+  title: "비밀번호 찾기",
+  description: "가입한 이메일로 비밀번호 재설정 링크를 받아보세요",
+  path: "/forgot-password",
+});
 
 export default async function ForgotPasswordPage({
   searchParams,
