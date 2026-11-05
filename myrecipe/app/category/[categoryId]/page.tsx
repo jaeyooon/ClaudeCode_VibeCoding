@@ -1,0 +1,43 @@
+import { Suspense } from "react";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import RecipeSection from "@/components/RecipeSection";
+import { getCategories, getCategory } from "@/lib/categories";
+import { getRecipesByCategory, parseCategoryId } from "@/lib/recipes";
+
+// 빌드 시점의 카테고리는 미리 생성. 이후 추가된 카테고리는 첫 요청 때 생성됨
+export async function generateStaticParams() {
+  return (await getCategories()).map((c) => ({ categoryId: String(c.id) }));
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/category/[categoryId]">): Promise<Metadata> {
+  const category = await findCategory((await params).categoryId);
+  return { title: category ? `${category.name} | My Recipe` : "My Recipe" };
+}
+
+/**
+ * params는 Suspense 안에서 기다려야 함 (Cache Components + Partial Prefetching).
+ * 빌드 때 몰랐던 카테고리도 페이지 틀을 먼저 보여 주고 내용을 이어서 채움.
+ */
+export default function CategoryPage({ params }: PageProps<"/category/[categoryId]">) {
+  return (
+    <Suspense fallback={<p className="py-16 text-center text-[var(--text-sub)]">불러오는 중…</p>}>
+      <CategoryContent params={params} />
+    </Suspense>
+  );
+}
+
+async function CategoryContent({ params }: Pick<PageProps<"/category/[categoryId]">, "params">) {
+  const category = await findCategory((await params).categoryId);
+  if (!category) notFound();
+
+  return <RecipeSection title={category.name} recipes={getRecipesByCategory(category.id)} />;
+}
+
+/** 주소의 번호로 카테고리를 찾음. 숫자가 아니거나 없는 번호면 undefined */
+async function findCategory(param: string) {
+  const id = parseCategoryId(param);
+  return id === null ? undefined : getCategory(id);
+}
