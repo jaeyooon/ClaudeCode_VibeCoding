@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import RecipeSection from "@/components/RecipeSection";
 import { getCategories, getCategory } from "@/lib/categories";
-import { getRecipesByCategory, parseCategoryId } from "@/lib/recipes";
+import { getRecipesByCategory } from "@/lib/recipe-store";
+import { parseCategoryId } from "@/lib/recipes";
 
 // 빌드 시점의 카테고리는 미리 생성. 이후 추가된 카테고리는 첫 요청 때 생성됨
 export async function generateStaticParams() {
@@ -33,7 +34,7 @@ async function CategoryContent({ params }: Pick<PageProps<"/category/[categoryId
   const category = await findCategory((await params).categoryId);
   if (!category) notFound();
 
-  return <RecipeSection title={category.name} recipes={getRecipesByCategory(category.id)} />;
+  return <RecipeSection title={category.name} recipes={await getRecipesByCategory(category.id)} />;
 }
 
 /** 주소의 번호로 카테고리를 찾음. 숫자가 아니거나 없는 번호면 undefined */

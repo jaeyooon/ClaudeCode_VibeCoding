@@ -130,6 +130,33 @@ body {
   }
 }
 
+/* 레시피 카드 우측 상단 삭제 버튼: 평소엔 숨기고, 카드에 마우스를 올리거나 키보드 포커스 시 표시.
+   사진 위에 올라가므로 흰 원형 배경 + 그림자로 어떤 사진에서도 보이게 함 */
+.card-action {
+  background: var(--surface);
+  color: var(--text-sub);
+  box-shadow: var(--shadow-card-hover);
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+}
+.card-hover:hover .card-action,
+.card-hover:focus-within .card-action {
+  opacity: 1;
+}
+.card-action:hover {
+  background: #feecee;
+  color: var(--error);
+}
+.card-action:active {
+  transform: scale(0.94);
+}
+@media (hover: none) {
+  .card-action {
+    opacity: 1;
+  }
+}
+
 /* ===== 링크 ===== */
 .link {
   color: var(--accent-text);
@@ -178,6 +205,21 @@ body {
 }
 .field[aria-invalid="true"] {
   border-color: var(--error);
+}
+/* 보기 모드(읽기 전용): 회색 배경으로 입력할 수 없음을 표시. 글자색은 그대로 유지(명암비) */
+.field:read-only:not(select),
+.field:disabled {
+  background-color: var(--bg);
+  color: var(--text);
+  -webkit-text-fill-color: var(--text);
+  opacity: 1;
+  cursor: default;
+}
+.field:read-only:not(select):focus {
+  border-color: var(--border);
+}
+.field-select:disabled {
+  background-image: none;
 }
 .field-select {
   appearance: none;

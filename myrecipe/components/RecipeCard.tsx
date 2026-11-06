@@ -1,5 +1,6 @@
 import { getCategory } from "@/lib/categories";
 import { getRecipeImage, type Recipe } from "@/lib/recipes";
+import DeleteRecipeButton from "./DeleteRecipeButton";
 import RecipeThumbnail from "./RecipeThumbnail";
 import ViewRecipeButton from "./ViewRecipeButton";
 
@@ -8,7 +9,9 @@ export default async function RecipeCard({ recipe }: { recipe: Recipe }) {
   const category = await getCategory(recipe.categoryId);
 
   return (
-    <article className="card card-hover flex flex-col overflow-hidden">
+    <article className="card card-hover relative flex flex-col overflow-hidden">
+      {/* 마우스를 올리면 우측 상단에 휴지통 버튼 표시 */}
+      <DeleteRecipeButton recipeId={recipe.id} recipeName={recipe.name} />
       <RecipeThumbnail
         src={getRecipeImage(recipe)}
         alt={recipe.name}
@@ -23,7 +26,7 @@ export default async function RecipeCard({ recipe }: { recipe: Recipe }) {
             </span>
           )}
         </div>
-        <ViewRecipeButton recipeName={recipe.name} />
+        <ViewRecipeButton recipeId={recipe.id} recipeName={recipe.name} />
       </div>
     </article>
   );
