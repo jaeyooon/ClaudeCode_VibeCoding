@@ -12,6 +12,11 @@ import { useOpenGraphImage } from "./useOpenGraphImage";
 
 type Mode = "create" | "view" | "edit";
 
+/** http(s) 링크만 클릭할 수 있게 함 (javascript: 같은 주소 차단) */
+function isHttpUrl(value: string) {
+  return /^https?:\/\//i.test(value.trim());
+}
+
 type RecipeFormProps = {
   categories: Category[];
   /** 넘기면 보기 모드로 시작: 등록된 내용을 같은 양식에 채워 보여 주고, 수정·삭제 가능 */
@@ -165,18 +170,31 @@ function RecipeFormBody({ mode, categories, recipe, onEdit, onCancel }: BodyProp
       </FormField>
 
       <FormField label="참고한 동영상 링크" htmlFor="videoUrl" error={errors.videoUrl}>
-        <input
-          id="videoUrl"
-          name="videoUrl"
-          type="url"
-          readOnly={readOnly}
-          maxLength={RECIPE_LIMITS.videoUrl}
-          value={videoUrl}
-          onChange={(e) => setVideoUrl(e.target.value)}
-          placeholder={readOnly ? "등록된 링크가 없습니다." : "https://www.youtube.com/watch?v=..."}
-          className="field"
-          {...errorProps("videoUrl", errors.videoUrl)}
-        />
+        {readOnly && isHttpUrl(videoUrl) ? (
+          // 보기 모드: 입력칸 모양의 링크. 칸 전체를 클릭하면 새 탭에서 엶 (호버 효과는 globals.css)
+          <a
+            id="videoUrl"
+            href={videoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="field field-link block break-all"
+          >
+            {videoUrl}
+          </a>
+        ) : (
+          <input
+            id="videoUrl"
+            name="videoUrl"
+            type="url"
+            readOnly={readOnly}
+            maxLength={RECIPE_LIMITS.videoUrl}
+            value={videoUrl}
+            onChange={(e) => setVideoUrl(e.target.value)}
+            placeholder={readOnly ? "등록된 링크가 없습니다." : "https://www.youtube.com/watch?v=..."}
+            className="field"
+            {...errorProps("videoUrl", errors.videoUrl)}
+          />
+        )}
         <VideoPreview url={videoUrl} />
       </FormField>
 

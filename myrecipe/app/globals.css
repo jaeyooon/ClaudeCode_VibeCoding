@@ -218,6 +218,18 @@ body {
 .field:read-only:not(select):focus {
   border-color: var(--border);
 }
+/* 보기 모드의 동영상 링크: 입력칸 모양이지만 클릭 가능. 호버 시 밑줄 */
+/* :any-link로 위 .field:read-only 규칙보다 우선순위를 높임 (글자색·커서가 덮어써지지 않도록) */
+.field.field-link:any-link {
+  color: var(--accent-text);
+  -webkit-text-fill-color: var(--accent-text);
+  cursor: pointer;
+}
+.field.field-link:hover,
+.field.field-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .field-select:disabled {
   background-image: none;
 }
