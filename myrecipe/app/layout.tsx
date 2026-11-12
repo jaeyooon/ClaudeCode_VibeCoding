@@ -1,7 +1,4 @@
 import type { Metadata } from "next";
-import Header from "@/components/Header";
-import Sidebar from "@/components/Sidebar";
-import { getCategories } from "@/lib/categories";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -9,18 +6,14 @@ export const metadata: Metadata = {
   description: "나만의 요리 레시피 모음",
 };
 
-export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const categories = await getCategories();
-
+/**
+ * 모든 페이지 공통 뼈대. 헤더·사이드바는 (main) 그룹 레이아웃에만 있고,
+ * 로그인·회원가입((auth) 그룹)에서는 보이지 않음.
+ */
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ko" className="h-full antialiased">
-      <body className="flex min-h-full flex-col bg-[var(--bg)] text-[var(--text)]">
-        <Header />
-        <div className="mx-auto flex w-full max-w-[1120px] flex-1 flex-col gap-7 px-5 pt-9 pb-16 md:flex-row">
-          <Sidebar categories={categories} />
-          <main className="min-w-0 flex-1">{children}</main>
-        </div>
-      </body>
+      <body className="flex min-h-full flex-col bg-[var(--bg)] text-[var(--text)]">{children}</body>
     </html>
   );
 }

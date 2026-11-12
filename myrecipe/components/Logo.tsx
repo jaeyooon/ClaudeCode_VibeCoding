@@ -1,6 +1,7 @@
 import Link from "next/link";
 
-export default function Logo() {
+/** large: 로그인·회원가입 카드용으로 글자만 살짝 크게 (헤더는 기본 크기) */
+export default function Logo({ large = false }: { large?: boolean }) {
   return (
     <Link href="/" className="flex items-center gap-2">
       <span className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-[var(--accent)] text-white">
@@ -20,7 +21,9 @@ export default function Logo() {
           <path d="M6 17h12" />
         </svg>
       </span>
-      <span className="text-[20px] font-bold tracking-tight text-[var(--text)]">마이 레시피</span>
+      <span className={`${large ? "text-[21px]" : "text-[20px]"} font-bold tracking-tight text-[var(--text)]`}>
+        마이 레시피
+      </span>
     </Link>
   );
 }
