@@ -6,6 +6,13 @@ import Logo from "./Logo";
 
 type AuthFormProps = {
   submitLabel: string;
+  /**
+   * 제출 처리. 넘기지 않으면 제출만 막음 (기능이 아직 없는 로그인 페이지).
+   * 막지 않으면 브라우저 기본 동작(GET)으로 비밀번호가 주소창에 노출됨.
+   */
+  onSubmit?: (e: FormEvent<HTMLFormElement>) => void;
+  /** true면 버튼 비활성화 (입력이 덜 됐거나 처리 중일 때) */
+  submitDisabled?: boolean;
   /** 버튼 아래 링크 앞의 문구와 링크 */
   footerText: string;
   footerLinkLabel: string;
@@ -14,31 +21,29 @@ type AuthFormProps = {
   children: ReactNode;
 };
 
-/**
- * 로그인·회원가입 공통 카드 (UI만).
- * 아직 로그인·회원가입 기능이 없으므로 제출을 막아 둠.
- * 막지 않으면 브라우저 기본 동작(GET)으로 비밀번호가 주소창에 노출됨.
- */
+/** 로그인·회원가입 공통 카드 */
 export default function AuthForm({
   submitLabel,
+  onSubmit = (e) => e.preventDefault(),
+  submitDisabled = false,
   footerText,
   footerLinkLabel,
   footerHref,
   children,
 }: AuthFormProps) {
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-  }
-
   return (
     <div className="card flex flex-col gap-7 p-7">
       <div className="flex justify-center">
         <Logo large />
       </div>
 
-      <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
         {children}
-        <button type="submit" className="btn btn-primary mt-1 w-full px-6 py-3.5 text-[16px]">
+        <button
+          type="submit"
+          disabled={submitDisabled}
+          className="btn btn-primary mt-1 w-full px-6 py-3.5 text-[16px]"
+        >
           {submitLabel}
         </button>
       </form>
