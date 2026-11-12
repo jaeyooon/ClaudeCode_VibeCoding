@@ -8,7 +8,9 @@ import { parseCategoryId } from "@/lib/recipes";
 
 // 빌드 시점의 카테고리는 미리 생성. 이후 추가된 카테고리는 첫 요청 때 생성됨
 export async function generateStaticParams() {
-  return (await getCategories()).map((c) => ({ categoryId: String(c.id) }));
+  const categories = await getCategories();
+  // Cache Components에서는 최소 1개가 필요해 카테고리가 없으면 자리표시 번호를 넘김 (없는 번호 → 404)
+  return categories.length > 0 ? categories.map((c) => ({ categoryId: String(c.id) })) : [{ categoryId: "0" }];
 }
 
 export async function generateMetadata({

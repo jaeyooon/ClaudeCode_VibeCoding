@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useRef, type FormEvent } from "react";
 import { createCategory, updateCategory, type CategoryFormState } from "@/app/actions/categories";
 import type { Category } from "@/lib/recipes";
 import Modal from "./Modal";
@@ -23,17 +23,28 @@ export default function CategoryModal({ open, onClose, category }: CategoryModal
 
 function CategoryForm({ onClose, category }: { onClose: () => void; category: Category | null }) {
   const isEdit = category !== null;
+  // 저장 버튼의 disabled는 다시 그려진 뒤에야 적용되므로, 그 사이의 빠른 연속 클릭·Enter를 따로 막음
+  const submitting = useRef(false);
   const [state, formAction, pending] = useActionState(
     async (prev: CategoryFormState, formData: FormData) => {
-      const result = await (isEdit ? updateCategory : createCategory)(prev, formData);
-      if (result.ok) onClose();
-      return result;
+      try {
+        const result = await (isEdit ? updateCategory : createCategory)(prev, formData);
+        if (result.ok) onClose();
+        return result;
+      } finally {
+        submitting.current = false;
+      }
     },
     { ok: false },
   );
 
+  function preventDoubleSubmit(e: FormEvent<HTMLFormElement>) {
+    if (submitting.current) e.preventDefault();
+    else submitting.current = true;
+  }
+
   return (
-    <form action={formAction} className="flex flex-col gap-5 p-6">
+    <form action={formAction} onSubmit={preventDoubleSubmit} className="flex flex-col gap-5 p-6">
       <h2 id="category-modal-title" className="text-[20px] leading-[1.4] font-bold">
         {isEdit ? "카테고리 수정" : "카테고리 추가"}
       </h2>
