@@ -1,24 +1,13 @@
-import { readFile, writeFile } from "node:fs/promises";
-import path from "node:path";
 import { createClient } from "@supabase/supabase-js";
 import { cacheTag } from "next/cache";
 import type { Category, CategoryId } from "./recipes";
 
 /**
- * 카테고리 저장소 (서버 전용).
- * 목록 조회·추가·이름 수정은 Supabase categories 테이블을 사용.
- * 삭제는 아직 data/categories.json 파일을 사용 (DB로 옮기기 전).
- *
- * 파일 형식: { lastId: 마지막으로 발급한 번호, categories: [...] }
- * lastId를 따로 두는 이유: 삭제된 번호를 다시 쓰면 옛 링크나 그 카테고리의 레시피가
- * 엉뚱한 새 카테고리에 연결되기 때문 (DB의 auto increment와 같은 방식).
+ * 카테고리 저장소 (서버 전용). Supabase categories 테이블을 사용.
+ * id는 DB의 identity 컬럼이 발급하므로 삭제된 번호가 다시 쓰이지 않음.
  */
-const FILE = path.join(process.cwd(), "data", "categories.json");
-
 export const CATEGORIES_TAG = "categories";
 export const CATEGORY_NAME_MAX = 20;
-
-type Store = { lastId: number; categories: Category[] };
 
 /**
  * 로그인이 없어 쿠키가 필요 없는 Supabase 클라이언트.
@@ -29,19 +18,6 @@ const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
   { auth: { persistSession: false } },
 );
-
-async function readStore(): Promise<Store> {
-  try {
-    return JSON.parse(await readFile(FILE, "utf8")) as Store;
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === "ENOENT") return { lastId: 0, categories: [] };
-    throw error;
-  }
-}
-
-async function writeStore(store: Store) {
-  await writeFile(FILE, JSON.stringify(store, null, 2) + "\n", "utf8");
-}
 
 /** categories 테이블의 카테고리 목록 (추가한 순서) */
 export async function getCategories(): Promise<Category[]> {
@@ -56,14 +32,15 @@ export async function getCategory(id: CategoryId): Promise<Category | undefined>
   return (await getCategories()).find((c) => c.id === id);
 }
 
-/** 카테고리를 삭제. 없는 번호면 false */
+/**
+ * categories 테이블에서 카테고리를 삭제. 없는 번호면 false.
+ * 이 카테고리의 레시피는 남고 category_id만 비워짐 (외래키 ON DELETE SET NULL)
+ */
 export async function removeCategory(id: CategoryId): Promise<boolean> {
-  const store = await readStore();
-  const categories = store.categories.filter((c) => c.id !== id);
-  if (categories.length === store.categories.length) return false;
-
-  await writeStore({ ...store, categories });
-  return true;
+  // 지운 행을 돌려받아, 없으면 이미 삭제된 카테고리로 판단
+  const { data, error } = await supabase.from("categories").delete().eq("id", id).select("id");
+  if (error) throw new Error(`카테고리를 삭제하지 못했습니다: ${error.message}`);
+  return data.length > 0;
 }
 
 /**
