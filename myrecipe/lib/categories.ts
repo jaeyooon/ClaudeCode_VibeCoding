@@ -6,8 +6,8 @@ import type { Category, CategoryId } from "./recipes";
 
 /**
  * 카테고리 저장소 (서버 전용).
- * 목록 조회·추가는 Supabase categories 테이블을 사용.
- * 수정·삭제는 아직 data/categories.json 파일을 사용 (DB로 옮기기 전).
+ * 목록 조회·추가·이름 수정은 Supabase categories 테이블을 사용.
+ * 삭제는 아직 data/categories.json 파일을 사용 (DB로 옮기기 전).
  *
  * 파일 형식: { lastId: 마지막으로 발급한 번호, categories: [...] }
  * lastId를 따로 두는 이유: 삭제된 번호를 다시 쓰면 옛 링크나 그 카테고리의 레시피가
@@ -66,23 +66,22 @@ export async function removeCategory(id: CategoryId): Promise<boolean> {
   return true;
 }
 
-/** 카테고리 이름 변경. 없는 번호면 "not-found", 다른 카테고리와 이름이 겹치면 "duplicate" */
+/**
+ * categories 테이블의 카테고리 이름 변경.
+ * 없는 번호면 "not-found", 다른 카테고리와 이름이 겹치면 "duplicate"
+ */
 export async function renameCategory(
   id: CategoryId,
   name: string,
 ): Promise<"ok" | "not-found" | "duplicate"> {
-  const store = await readStore();
-  const target = store.categories.find((c) => c.id === id);
-  if (!target) return "not-found";
-  if (store.categories.some((c) => c.id !== id && c.name === name)) return "duplicate";
+  const duplicate = await supabase.from("categories").select("id").eq("name", name).neq("id", id).limit(1);
+  if (duplicate.error) throw new Error(`카테고리를 확인하지 못했습니다: ${duplicate.error.message}`);
+  if (duplicate.data.length > 0) return "duplicate";
 
-  if (target.name !== name) {
-    await writeStore({
-      ...store,
-      categories: store.categories.map((c) => (c.id === id ? { ...c, name } : c)),
-    });
-  }
-  return "ok";
+  // 바뀐 행을 돌려받아, 없으면 이미 삭제된 카테고리로 판단
+  const { data, error } = await supabase.from("categories").update({ name }).eq("id", id).select("id");
+  if (error) throw new Error(`카테고리 이름을 수정하지 못했습니다: ${error.message}`);
+  return data.length > 0 ? "ok" : "not-found";
 }
 
 /** categories 테이블에 새 카테고리를 저장. 같은 이름이 있으면 null */
