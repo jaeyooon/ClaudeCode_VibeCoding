@@ -32,7 +32,7 @@ export default function AuthForm({
   children,
 }: AuthFormProps) {
   return (
-    <div className="card flex flex-col gap-7 p-7">
+    <div className="card flex flex-col gap-7 p-6 sm:p-7">
       <div className="flex justify-center">
         <Logo large />
       </div>

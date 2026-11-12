@@ -19,7 +19,7 @@ export default async function RecipeCard({ recipe }: { recipe: Recipe }) {
       />
       <div className="flex flex-1 flex-col gap-3.5 p-5">
         <div className="flex items-center justify-between gap-2">
-          <h2 className="text-[20px] leading-[1.4] font-bold">{recipe.name}</h2>
+          <h2 className="min-w-0 text-[20px] leading-[1.4] font-bold break-words">{recipe.name}</h2>
           {category && (
             <span className="shrink-0 rounded-[var(--radius-badge)] bg-[var(--tag-bg)] px-2.5 py-1 text-[13px] leading-[1.4] font-bold text-[var(--tag-text)]">
               {category.name}

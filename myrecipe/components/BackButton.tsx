@@ -16,7 +16,7 @@ export default function BackButton() {
   }
 
   return (
-    <button type="button" onClick={goBack} className="btn btn-secondary px-4 py-2 text-[14px]">
+    <button type="button" onClick={goBack} className="btn btn-secondary shrink-0 px-3 py-2 text-[14px] whitespace-nowrap sm:px-4">
       뒤로 가기
     </button>
   );

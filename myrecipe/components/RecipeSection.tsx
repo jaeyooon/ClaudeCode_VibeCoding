@@ -5,9 +5,9 @@ import RecipeGrid from "./RecipeGrid";
 export default function RecipeSection({ title, recipes }: { title: string; recipes: Recipe[] }) {
   return (
     <section className="flex flex-col gap-7">
-      <h1 className="flex items-center gap-2 text-[26px] leading-[1.3] font-bold">
-        {title}
-        <span className="rounded-[var(--radius-badge)] bg-[var(--sub-accent)] px-2.5 py-0.5 text-[13px] leading-[1.4] font-bold">
+      <h1 className="flex items-center gap-2 text-[22px] leading-[1.3] font-bold sm:text-[26px]">
+        <span className="min-w-0 break-words">{title}</span>
+        <span className="shrink-0 rounded-[var(--radius-badge)] bg-[var(--sub-accent)] px-2.5 py-0.5 text-[13px] leading-[1.4] font-bold">
           {recipes.length}
         </span>
       </h1>

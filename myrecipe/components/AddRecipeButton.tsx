@@ -10,7 +10,7 @@ export default function AddRecipeButton() {
   if (pathname === "/new" || pathname.startsWith("/recipes/")) return null;
 
   return (
-    <Link href="/new" className="btn btn-primary px-4 py-2 text-[14px]">
+    <Link href="/new" className="btn btn-primary shrink-0 px-3 py-2 text-[14px] whitespace-nowrap sm:px-4">
       + 레시피
     </Link>
   );

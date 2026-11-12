@@ -37,7 +37,7 @@ async function RecipeDetail({ params }: Pick<PageProps<"/recipes/[recipeId]">, "
   return (
     <section className="flex flex-col gap-7">
       <div className="flex flex-col gap-1">
-        <h1 className="text-[26px] leading-[1.3] font-bold">{recipe.name}</h1>
+        <h1 className="text-[22px] leading-[1.3] font-bold break-words sm:text-[26px]">{recipe.name}</h1>
         <p className="text-[13px] leading-[1.4] text-[var(--text-sub)]">{registeredAt} 등록</p>
       </div>
       <RecipeForm categories={categories} recipe={recipe} />

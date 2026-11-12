@@ -17,7 +17,7 @@ export default function AddCategoryButton() {
         type="button"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
-        className="btn btn-secondary px-4 py-2 text-[14px]"
+        className="btn btn-secondary shrink-0 px-3 py-2 text-[14px] whitespace-nowrap sm:px-4"
       >
         + 카테고리
       </button>

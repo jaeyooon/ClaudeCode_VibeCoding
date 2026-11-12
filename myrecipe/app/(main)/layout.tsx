@@ -10,7 +10,8 @@ export default async function MainLayout({ children }: { children: ReactNode }) 
   return (
     <>
       <Header />
-      <div className="mx-auto flex w-full max-w-[1120px] flex-1 flex-col gap-7 px-5 pt-9 pb-16 md:flex-row">
+      {/* 휴대폰은 여백을 줄이고, 태블릿(md) 이상에서 사이드바를 왼쪽 세로 메뉴로 */}
+      <div className="mx-auto flex w-full max-w-[1120px] flex-1 flex-col gap-5 px-4 pt-6 pb-16 sm:gap-7 sm:px-5 sm:pt-9 md:flex-row">
         <Sidebar categories={categories} />
         <main className="min-w-0 flex-1">{children}</main>
       </div>

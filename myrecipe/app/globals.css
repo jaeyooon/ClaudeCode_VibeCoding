@@ -129,6 +129,13 @@ body {
     opacity: 1;
   }
 }
+/* 모바일 가로 카테고리 목록(md 미만)에서 마우스 기기는 수정·삭제 버튼 자리를 차지하지 않도록 숨김
+   (터치 기기는 이름 옆에 작은 아이콘으로 표시) */
+@media (max-width: 767.98px) and (hover: hover) {
+  .nav-actions {
+    display: none;
+  }
+}
 
 /* 레시피 카드 우측 상단 삭제 버튼: 평소엔 숨기고, 카드에 마우스를 올리거나 키보드 포커스 시 표시.
    사진 위에 올라가므로 흰 원형 배경 + 그림자로 어떤 사진에서도 보이게 함 */
@@ -165,6 +172,15 @@ body {
 }
 .link:hover {
   opacity: 0.8;
+}
+
+/* ===== 형광펜 표시 (글자 아래쪽 절반에 노란 형광펜을 그은 듯이) ===== */
+.highlighter {
+  background-image: linear-gradient(
+    transparent 55%,
+    color-mix(in srgb, var(--sub-accent) 55%, transparent) 55%
+  );
+  padding: 0 2px;
 }
 
 /* ===== 토스트 (화면 중앙 상단 알림) ===== */
