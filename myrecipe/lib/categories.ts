@@ -1,6 +1,6 @@
-import { createClient } from "@supabase/supabase-js";
 import { cacheTag } from "next/cache";
 import type { Category, CategoryId } from "./recipes";
+import { supabase } from "./supabase";
 
 /**
  * 카테고리 저장소 (서버 전용). Supabase categories 테이블을 사용.
@@ -8,16 +8,6 @@ import type { Category, CategoryId } from "./recipes";
  */
 export const CATEGORIES_TAG = "categories";
 export const CATEGORY_NAME_MAX = 20;
-
-/**
- * 로그인이 없어 쿠키가 필요 없는 Supabase 클라이언트.
- * "use cache" 함수 안에서는 cookies()를 쓸 수 없어 utils/supabase/server.ts 대신 사용.
- */
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
-  { auth: { persistSession: false } },
-);
 
 /** categories 테이블의 카테고리 목록 (추가한 순서) */
 export async function getCategories(): Promise<Category[]> {

@@ -6,7 +6,7 @@ import ViewRecipeButton from "./ViewRecipeButton";
 
 export default async function RecipeCard({ recipe }: { recipe: Recipe }) {
   // 카테고리가 삭제됐으면 태그를 표시하지 않음
-  const category = await getCategory(recipe.categoryId);
+  const category = recipe.categoryId === null ? undefined : await getCategory(recipe.categoryId);
 
   return (
     <article className="card card-hover relative flex flex-col overflow-hidden">

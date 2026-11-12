@@ -2,13 +2,43 @@ import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { cacheTag } from "next/cache";
 import type { CategoryId, Recipe } from "./recipes";
+import { supabase } from "./supabase";
 
 /**
  * 레시피 저장소 (서버 전용).
- * 지금은 data/recipes.json 파일에 저장하며, 나중에 DB로 바꿀 때는 이 파일만 수정하면 됨.
- * 형식: { lastId: 마지막으로 발급한 번호, recipes: [...] } (번호 재사용 방지, categories.ts와 같은 방식)
+ * 목록 조회·등록은 Supabase recipes 테이블을 사용.
+ * 수정·삭제는 아직 data/recipes.json 파일을 사용 (DB로 옮기기 전).
+ * 파일 형식: { lastId: 마지막으로 발급한 번호, recipes: [...] }
  */
 const FILE = path.join(process.cwd(), "data", "recipes.json");
+
+/** recipes 테이블의 한 행 (category_id는 카테고리가 삭제되면 비워짐) */
+type RecipeRow = {
+  id: number;
+  name: string | null;
+  category_id: number | null;
+  ingredients: string | null;
+  directions: string | null;
+  url: string | null;
+  title: string | null;
+  thumbnail_url: string | null;
+  created_at: string;
+};
+
+const RECIPE_COLUMNS = "id, name, category_id, ingredients, directions, url, title, thumbnail_url, created_at";
+
+/** 테이블 행 → 앱에서 쓰는 Recipe 형태 */
+function toRecipe(row: RecipeRow): Recipe {
+  return {
+    id: row.id,
+    name: row.name ?? "",
+    categoryId: row.category_id,
+    ingredients: row.ingredients ?? "",
+    steps: row.directions ?? "",
+    video: row.url ? { url: row.url, title: row.title, thumbnail: row.thumbnail_url } : null,
+    createdAt: row.created_at,
+  };
+}
 
 export const RECIPES_TAG = "recipes";
 
@@ -23,11 +53,17 @@ async function readStore(): Promise<Store> {
   }
 }
 
-/** 전체 레시피 (최근 등록순) */
+/** recipes 테이블의 전체 레시피 (최근 등록순) */
 export async function getRecipes(): Promise<Recipe[]> {
   "use cache";
   cacheTag(RECIPES_TAG);
-  return (await readStore()).recipes.toSorted((a, b) => b.id - a.id);
+  const { data, error } = await supabase
+    .from("recipes")
+    .select(RECIPE_COLUMNS)
+    .order("id", { ascending: false })
+    .overrideTypes<RecipeRow[], { merge: false }>();
+  if (error) throw new Error(`레시피 목록을 불러오지 못했습니다: ${error.message}`);
+  return data.map(toRecipe);
 }
 
 export async function getRecipe(id: number): Promise<Recipe | undefined> {
@@ -44,11 +80,24 @@ async function writeStore(store: Store) {
 
 export type RecipeInput = Omit<Recipe, "id" | "createdAt" | "updatedAt">;
 
+/** recipes 테이블에 새 레시피를 저장 (id·created_at은 DB가 채움) */
 export async function addRecipe(input: RecipeInput): Promise<Recipe> {
-  const store = await readStore();
-  const recipe: Recipe = { id: store.lastId + 1, ...input, createdAt: new Date().toISOString() };
-  await writeStore({ lastId: recipe.id, recipes: [...store.recipes, recipe] });
-  return recipe;
+  const { data, error } = await supabase
+    .from("recipes")
+    .insert({
+      name: input.name,
+      category_id: input.categoryId,
+      ingredients: input.ingredients,
+      directions: input.steps,
+      url: input.video?.url ?? null,
+      title: input.video?.title ?? null,
+      thumbnail_url: input.video?.thumbnail ?? null,
+    })
+    .select(RECIPE_COLUMNS)
+    .single()
+    .overrideTypes<RecipeRow, { merge: false }>();
+  if (error) throw new Error(`레시피를 저장하지 못했습니다: ${error.message}`);
+  return toRecipe(data);
 }
 
 /** 레시피 수정. 없는 번호면 null */

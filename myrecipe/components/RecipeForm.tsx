@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useLayoutEffect, useState } from "react";
+import { useActionState, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { createRecipe, deleteRecipe, updateRecipe, type RecipeFormState } from "@/app/actions/recipes";
 import { getRecipeImage, RECIPE_LIMITS, type Category, type Recipe } from "@/lib/recipes";
@@ -67,11 +67,21 @@ function RecipeFormBody({ mode, categories, recipe, onEdit, onCancel }: BodyProp
   const router = useRouter();
   const readOnly = mode === "view";
 
+  // 저장 버튼의 disabled는 다시 그려진 뒤에야 적용되므로, 그 사이의 빠른 연속 클릭·Enter를 따로 막음
+  const submitting = useRef(false);
   // 성공하면 서버 액션이 페이지를 이동시킴 (등록 → 카테고리 페이지, 수정 → 인덱스 페이지)
-  const [state, formAction, pending] = useActionState<RecipeFormState, FormData>(
-    (prev, formData) => (mode === "edit" ? updateRecipe(prev, formData) : createRecipe(prev, formData)),
-    {},
-  );
+  const [state, formAction, pending] = useActionState<RecipeFormState, FormData>(async (prev, formData) => {
+    try {
+      return await (mode === "edit" ? updateRecipe(prev, formData) : createRecipe(prev, formData));
+    } finally {
+      submitting.current = false;
+    }
+  }, {});
+
+  function preventDoubleSubmit(e: FormEvent<HTMLFormElement>) {
+    if (submitting.current) e.preventDefault();
+    else submitting.current = true;
+  }
   const [videoUrl, setVideoUrl] = useState(recipe?.video?.url ?? "");
   const [confirmDelete, setConfirmDelete] = useState(false);
 
@@ -86,7 +96,7 @@ function RecipeFormBody({ mode, categories, recipe, onEdit, onCancel }: BodyProp
   const errors = state.errors ?? {};
   const values = state.values ?? {
     name: recipe?.name,
-    category: recipe ? String(recipe.categoryId) : undefined,
+    category: recipe?.categoryId != null ? String(recipe.categoryId) : undefined,
     ingredients: recipe?.ingredients,
     steps: recipe?.steps,
   };
@@ -94,7 +104,7 @@ function RecipeFormBody({ mode, categories, recipe, onEdit, onCancel }: BodyProp
   const categoryMissing = recipe !== undefined && !categories.some((c) => c.id === recipe.categoryId);
 
   return (
-    <form action={formAction} noValidate className="card flex max-w-[640px] flex-col gap-6 p-5 sm:p-7">
+    <form action={formAction} onSubmit={preventDoubleSubmit} noValidate className="card flex max-w-[640px] flex-col gap-6 p-5 sm:p-7">
       {mode === "edit" && <input type="hidden" name="id" value={recipe!.id} />}
 
       <FormField label="요리 이름" htmlFor="name" error={errors.name}>
@@ -131,7 +141,7 @@ function RecipeFormBody({ mode, categories, recipe, onEdit, onCancel }: BodyProp
               {category.name}
             </option>
           ))}
-          {categoryMissing && (
+          {categoryMissing && recipe.categoryId !== null && (
             <option value={recipe.categoryId} disabled>
               삭제된 카테고리
             </option>

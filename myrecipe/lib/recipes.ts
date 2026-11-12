@@ -24,7 +24,8 @@ export type RecipeVideo = {
 export type Recipe = {
   id: number;
   name: string;
-  categoryId: CategoryId;
+  /** 카테고리가 삭제되면 null (DB 외래키 ON DELETE SET NULL) */
+  categoryId: CategoryId | null;
   ingredients: string;
   steps: string;
   /** 직접 지정한 이미지. 없으면 동영상 썸네일 → 기본 이미지 순으로 사용 */
