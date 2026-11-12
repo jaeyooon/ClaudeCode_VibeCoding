@@ -1,16 +1,11 @@
-import { readFile, writeFile } from "node:fs/promises";
-import path from "node:path";
 import { cacheTag } from "next/cache";
 import type { CategoryId, Recipe } from "./recipes";
 import { supabase } from "./supabase";
 
 /**
- * 레시피 저장소 (서버 전용).
- * 목록 조회·등록·수정은 Supabase recipes 테이블을 사용.
- * 삭제는 아직 data/recipes.json 파일을 사용 (DB로 옮기기 전).
- * 파일 형식: { lastId: 마지막으로 발급한 번호, recipes: [...] }
+ * 레시피 저장소 (서버 전용). Supabase recipes 테이블을 사용.
+ * id는 DB의 identity 컬럼이 발급하므로 삭제된 번호가 다시 쓰이지 않음.
  */
-const FILE = path.join(process.cwd(), "data", "recipes.json");
 
 /** recipes 테이블의 한 행 (category_id는 카테고리가 삭제되면 비워짐) */
 type RecipeRow = {
@@ -42,17 +37,6 @@ function toRecipe(row: RecipeRow): Recipe {
 
 export const RECIPES_TAG = "recipes";
 
-type Store = { lastId: number; recipes: Recipe[] };
-
-async function readStore(): Promise<Store> {
-  try {
-    return JSON.parse(await readFile(FILE, "utf8")) as Store;
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === "ENOENT") return { lastId: 0, recipes: [] };
-    throw error;
-  }
-}
-
 /** recipes 테이블의 전체 레시피 (최근 등록순) */
 export async function getRecipes(): Promise<Recipe[]> {
   "use cache";
@@ -72,10 +56,6 @@ export async function getRecipe(id: number): Promise<Recipe | undefined> {
 
 export async function getRecipesByCategory(categoryId: CategoryId): Promise<Recipe[]> {
   return (await getRecipes()).filter((r) => r.categoryId === categoryId);
-}
-
-async function writeStore(store: Store) {
-  await writeFile(FILE, JSON.stringify(store, null, 2) + "\n", "utf8");
 }
 
 export type RecipeInput = Omit<Recipe, "id" | "createdAt" | "updatedAt">;
@@ -118,14 +98,18 @@ export async function updateRecipe(id: number, input: RecipeInput): Promise<Reci
   return data ? toRecipe(data) : null;
 }
 
-/** 레시피 삭제. 없는 번호면 null, 있으면 삭제한 레시피 */
+/** recipes 테이블에서 레시피 삭제. 없는 번호면 null, 있으면 삭제한 레시피 */
 export async function removeRecipe(id: number): Promise<Recipe | null> {
-  const store = await readStore();
-  const target = store.recipes.find((r) => r.id === id);
-  if (!target) return null;
-
-  await writeStore({ ...store, recipes: store.recipes.filter((r) => r.id !== id) });
-  return target;
+  // 지운 행을 돌려받아, 없으면 이미 삭제된 레시피로 판단
+  const { data, error } = await supabase
+    .from("recipes")
+    .delete()
+    .eq("id", id)
+    .select(RECIPE_COLUMNS)
+    .maybeSingle()
+    .overrideTypes<RecipeRow | null, { merge: false }>();
+  if (error) throw new Error(`레시피를 삭제하지 못했습니다: ${error.message}`);
+  return data ? toRecipe(data) : null;
 }
 
 /** 수정할 때 기존 레시피를 읽음 (캐시를 거치지 않고 recipes 테이블에서 바로) */
