@@ -1,3 +1,4 @@
+import { io } from "next/cache";
 import { cookies } from "next/headers";
 import { createClient } from "@/utils/supabase/server";
 import { UserIcon } from "./icons";
@@ -8,7 +9,13 @@ import { UserIcon } from "./icons";
  * 쿠키를 읽으므로 Suspense 안에서 사용할 것 (Cache Components)
  */
 export default async function UserGreeting() {
-  const supabase = createClient(await cookies());
+  const cookieStore = await cookies();
+  // getClaims는 토큰 만료를 확인하느라 내부에서 Date.now()를 부름.
+  // 링크 미리 불러오기(Partial Prefetching)는 쿠키를 가진 채로 프리렌더를 이어 가므로,
+  // io()로 이 아래를 프리렌더에서 제외함 (실제 요청 때는 바로 통과)
+  await io();
+
+  const supabase = createClient(cookieStore);
   // getClaims: 쿠키의 토큰 서명을 검증한 뒤 내용을 돌려줌 (쿠키 값을 그대로 믿지 않음)
   const { data } = await supabase.auth.getClaims();
   const email = data?.claims.email;
