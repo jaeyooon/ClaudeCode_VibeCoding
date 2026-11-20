@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { APP_NAME } from "@/lib/site";
 
 type LogoProps = {
   /** 로그인·회원가입 카드용으로 글자만 살짝 크게 (헤더는 기본 크기) */
@@ -16,21 +17,28 @@ export default function Logo({ large = false, compact = false }: LogoProps) {
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          strokeWidth={2.2}
+          strokeWidth={1.6}
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="h-[18px] w-[18px]"
+          className="h-[25px] w-[25px]"
           aria-hidden="true"
         >
-          {/* chef hat */}
-          <path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z" />
-          <path d="M6 17h12" />
+          {/* cute cat: 둥근 얼굴 + 뾰족 귀 */}
+          <path d="M4.5 11 4 4.5l5 3.3Q12 7 15 7.8l5-3.3-.5 6.5C21 17 17 20.5 12 20.5S3 17 4.5 11Z" />
+          {/* 동그란 눈 */}
+          <circle cx="8.8" cy="13.4" r="1.15" fill="currentColor" stroke="none" />
+          <circle cx="15.2" cy="13.4" r="1.15" fill="currentColor" stroke="none" />
+          {/* 볼터치 */}
+          <circle cx="6.9" cy="15.9" r="1" fill="#FFB3C1" stroke="none" />
+          <circle cx="17.1" cy="15.9" r="1" fill="#FFB3C1" stroke="none" />
+          {/* ω 입 */}
+          <path d="M10 16.2q1 1.1 2 0 1 1.1 2 0" strokeWidth={1.3} />
         </svg>
       </span>
       <span
         className={`${large ? "text-[21px]" : "text-[20px]"} ${compact ? "max-sm:sr-only" : ""} font-bold tracking-tight text-[var(--text)]`}
       >
-        마이 레시피
+        {APP_NAME}
       </span>
     </Link>
   );

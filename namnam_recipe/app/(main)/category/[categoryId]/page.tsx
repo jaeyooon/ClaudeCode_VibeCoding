@@ -18,7 +18,8 @@ export async function generateMetadata({
   params,
 }: PageProps<"/category/[categoryId]">): Promise<Metadata> {
   const category = await findCategory((await params).categoryId);
-  return { title: category ? `${category.name} | My Recipe` : "My Recipe" };
+  // 없는 카테고리면 제목을 비워 앱 이름만 표시 (app/layout.tsx의 title.default)
+  return category ? { title: category.name } : {};
 }
 
 /**

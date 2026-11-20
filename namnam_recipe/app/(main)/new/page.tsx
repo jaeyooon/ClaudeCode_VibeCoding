@@ -3,7 +3,7 @@ import RecipeForm from "@/components/RecipeForm";
 import { getCategories } from "@/lib/categories";
 
 export const metadata: Metadata = {
-  title: "새 레시피 등록 | My Recipe",
+  title: "새 레시피 등록",
 };
 
 export default async function NewRecipePage() {

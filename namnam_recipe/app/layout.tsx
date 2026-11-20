@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
+import { APP_NAME } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "My Recipe",
+  // 각 페이지는 자기 제목만 적으면 "로그인 | 냠냠 레시피"처럼 앱 이름이 붙음.
+  // 제목이 없는 페이지(인덱스 등)는 앱 이름만 표시
+  title: { default: APP_NAME, template: `%s | ${APP_NAME}` },
   description: "나만의 요리 레시피 모음",
 };
 

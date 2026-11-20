@@ -15,7 +15,8 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/recipes/[recipeId]">): Promise<Metadata> {
   const recipe = await findRecipe((await params).recipeId);
-  return { title: recipe ? `${recipe.name} | My Recipe` : "My Recipe" };
+  // 없는 레시피면 제목을 비워 앱 이름만 표시 (app/layout.tsx의 title.default)
+  return recipe ? { title: recipe.name } : {};
 }
 
 /** params는 Suspense 안에서 기다림 (카테고리 페이지와 같은 이유) */
