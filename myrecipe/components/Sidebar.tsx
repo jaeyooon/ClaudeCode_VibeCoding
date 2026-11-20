@@ -51,11 +51,11 @@ export default function Sidebar({ categories }: { categories: Category[] }) {
         <SidebarLink href="/" label="전체" />
         <ul className="flex gap-1 md:flex-col">
           {categories.map((category) => (
-            // 마우스를 올리면(또는 키보드 포커스 시) 오른쪽에 수정·삭제 버튼이 나타남.
-            // 모바일 가로 목록에서는 버튼을 이름 옆에 붙이고, 마우스 기기에서는 숨김 (globals.css .nav-actions)
+            // 데스크톱 세로 메뉴: 마우스를 올리면(또는 키보드 포커스 시) 오른쪽에 수정·삭제 버튼이 나타남.
+            // 모바일 가로 목록에서는 숨김 → 카테고리 페이지 제목 오른쪽 버튼(CategoryActions)으로 수정·삭제
             <li key={category.id} className="nav-row relative flex items-center">
               <SidebarLink href={`/category/${category.id}`} label={category.name} className="md:flex-1 md:pr-[72px]" />
-              <div className="nav-actions flex gap-0.5 md:absolute md:top-1/2 md:right-1.5 md:-translate-y-1/2">
+              <div className="hidden gap-0.5 md:absolute md:flex md:top-1/2 md:right-1.5 md:-translate-y-1/2">
                 <button
                   type="button"
                   onClick={() => setEditTarget(category)}

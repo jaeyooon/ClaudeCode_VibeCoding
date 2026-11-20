@@ -129,12 +129,25 @@ body {
     opacity: 1;
   }
 }
-/* 모바일 가로 카테고리 목록(md 미만)에서 마우스 기기는 수정·삭제 버튼 자리를 차지하지 않도록 숨김
-   (터치 기기는 이름 옆에 작은 아이콘으로 표시) */
-@media (max-width: 767.98px) and (hover: hover) {
-  .nav-actions {
-    display: none;
-  }
+/* 모바일 카테고리 페이지 제목 오른쪽의 수정·삭제 아이콘 버튼 (CategoryActions) */
+.icon-action {
+  display: flex;
+  height: 36px;
+  width: 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-button);
+  color: var(--text-sub);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.icon-action:hover {
+  background: var(--hover-bg);
+  color: var(--accent-text);
+}
+.icon-action-danger:hover {
+  background: #feecee;
+  color: var(--error);
 }
 
 /* 레시피 카드 우측 상단 삭제 버튼: 평소엔 숨기고, 카드에 마우스를 올리거나 키보드 포커스 시 표시.
@@ -172,6 +185,73 @@ body {
 }
 .link:hover {
   opacity: 0.8;
+}
+
+/* ===== 헤더 드롭다운 메뉴 (HoverMenu: 사용자 메뉴, + 메뉴) ===== */
+.hover-menu {
+  position: relative;
+}
+/* 평소엔 숨김. 위쪽 여백이 버튼과 카드 사이를 이어 줘서 마우스를 옮기는 동안 닫히지 않음 */
+.hover-menu-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 20;
+  padding-top: 6px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+/* 헤더 오른쪽 끝의 버튼(+): 메뉴를 버튼 오른쪽 끝에 맞춰 화면 밖으로 나가지 않게 */
+.hover-menu-panel-end {
+  left: auto;
+  right: 0;
+}
+/* 마우스를 올렸을 때(마우스 기기, 햄버거 메뉴 .hover-menu-click 제외) 또는 버튼을 눌러 열었을 때 표시 */
+@media (hover: hover) {
+  .hover-menu:not(.hover-menu-click):hover .hover-menu-panel {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
+.hover-menu[data-open="true"] .hover-menu-panel {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+.hover-menu-card {
+  min-width: 132px;
+  padding: 6px;
+  background: var(--surface);
+  border-radius: var(--radius-button);
+  box-shadow: var(--shadow-card-hover);
+}
+/* 메뉴 안의 글자형 항목 (로그아웃) */
+.hover-menu-item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-badge);
+  color: var(--text-sub);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.hover-menu-item:hover,
+.hover-menu-item:focus-visible {
+  background: var(--hover-bg);
+  color: var(--accent-text);
+  outline: none;
+}
+.hover-menu-item:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
 }
 
 /* ===== 형광펜 표시 (글자 아래쪽 절반에 노란 형광펜을 그은 듯이) ===== */
