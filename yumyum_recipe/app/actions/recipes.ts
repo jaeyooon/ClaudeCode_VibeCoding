@@ -1,13 +1,12 @@
 "use server";
 
-import { revalidatePath, updateTag } from "next/cache";
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getCategory } from "@/lib/categories";
 import { fetchOpenGraph, OpenGraphError, parseHttpUrl } from "@/lib/opengraph";
 import {
   addRecipe,
   readRecipe,
-  RECIPES_TAG,
   removeRecipe,
   updateRecipe as saveRecipe,
   type RecipeInput,
@@ -73,10 +72,9 @@ async function validate(formData: FormData): Promise<Validated> {
   return { ok: true, values, categoryId: categoryId! };
 }
 
-/** 목록·카테고리·상세 페이지가 바뀐 레시피를 바로 보도록 캐시 갱신 */
+/** 목록·카테고리·상세 페이지가 바뀐 레시피를 바로 보도록 화면 갱신 */
 function refreshRecipes() {
-  updateTag(RECIPES_TAG);
-  // 빌드 때 미리 만든 페이지 중 아직 열지 않은 페이지도 다음 방문 때 새로 그리도록
+  // 브라우저에 남아 있는 페이지 화면도 다음 방문 때 새로 그리도록
   revalidatePath("/", "layout");
 }
 

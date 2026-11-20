@@ -1,12 +1,13 @@
-import { cacheTag } from "next/cache";
-import { getCurrentUserId } from "./auth";
+import { cache } from "react";
 import type { CategoryId, Recipe } from "./recipes";
-import { supabase } from "./supabase";
-import { createUserClient } from "./supabase-user";
+import { getUserDb } from "./supabase-user";
 
 /**
  * 레시피 저장소 (서버 전용). Supabase recipes 테이블을 사용.
  * id는 DB의 identity 컬럼이 발급하므로 삭제된 번호가 다시 쓰이지 않음.
+ *
+ * 로그인한 유저의 레시피만 다룸. DB의 RLS가 user_id로 권한을 확인하고,
+ * 여기서도 user_id 조건을 함께 걸어 둠 (lib/categories.ts와 같은 방식).
  */
 
 /** recipes 테이블의 한 행 (category_id는 카테고리가 삭제되면 비워짐) */
@@ -37,21 +38,14 @@ function toRecipe(row: RecipeRow): Recipe {
   };
 }
 
-export const RECIPES_TAG = "recipes";
-
-/** 로그인한 유저의 전체 레시피 (최근 등록순) */
-export async function getRecipes(): Promise<Recipe[]> {
-  return getRecipesOf(await getCurrentUserId());
-}
-
 /**
- * 유저별 레시피 목록. userId가 캐시 키에 들어가므로 계정이 바뀌면 캐시를 쓰지 않고 새로 불러옴.
- * 다른 유저의 id를 넘겨 남의 데이터를 읽지 못하도록 export하지 않음 (lib/categories.ts와 같은 방식)
+ * 로그인한 유저의 전체 레시피 (최근 등록순).
+ * 매 요청마다 로그인한 계정 기준으로 DB에서 새로 불러옴 → 계정이 바뀌면 처음부터 다시 불러옴.
+ * 한 요청 안에서는 한 번만 조회 (React cache)
  */
-async function getRecipesOf(userId: string): Promise<Recipe[]> {
-  "use cache";
-  cacheTag(RECIPES_TAG);
-  const { data, error } = await supabase
+export const getRecipes = cache(async (): Promise<Recipe[]> => {
+  const { db, userId } = await getUserDb();
+  const { data, error } = await db
     .from("recipes")
     .select(RECIPE_COLUMNS)
     .eq("user_id", userId)
@@ -59,7 +53,7 @@ async function getRecipesOf(userId: string): Promise<Recipe[]> {
     .overrideTypes<RecipeRow[], { merge: false }>();
   if (error) throw new Error(`레시피 목록을 불러오지 못했습니다: ${error.message}`);
   return data.map(toRecipe);
-}
+});
 
 export async function getRecipe(id: number): Promise<Recipe | undefined> {
   return (await getRecipes()).find((r) => r.id === id);
@@ -84,11 +78,10 @@ function toRow(input: RecipeInput): Omit<RecipeRow, "id" | "created_at"> {
   };
 }
 
-/** recipes 테이블에 새 레시피를 저장 (id·created_at·user_id는 DB가 채움) */
+/** 내 레시피를 새로 저장 (id·created_at·user_id는 DB가 채움) */
 export async function addRecipe(input: RecipeInput): Promise<Recipe> {
-  // 로그인 세션을 보내야 DB가 user_id에 요청한 유저의 id를 넣음
-  const supabase = await createUserClient();
-  const { data, error } = await supabase
+  const { db } = await getUserDb();
+  const { data, error } = await db
     .from("recipes")
     .insert(toRow(input))
     .select(RECIPE_COLUMNS)
@@ -98,12 +91,14 @@ export async function addRecipe(input: RecipeInput): Promise<Recipe> {
   return toRecipe(data);
 }
 
-/** recipes 테이블의 레시피 수정. 없는 번호면 null */
+/** 내 레시피 수정 (user_id는 바꾸지 않음). 없는 번호(또는 남의 레시피)면 null */
 export async function updateRecipe(id: number, input: RecipeInput): Promise<Recipe | null> {
-  const { data, error } = await supabase
+  const { db, userId } = await getUserDb();
+  const { data, error } = await db
     .from("recipes")
     .update(toRow(input))
     .eq("id", id)
+    .eq("user_id", userId)
     .select(RECIPE_COLUMNS)
     .maybeSingle()
     .overrideTypes<RecipeRow | null, { merge: false }>();
@@ -111,13 +106,15 @@ export async function updateRecipe(id: number, input: RecipeInput): Promise<Reci
   return data ? toRecipe(data) : null;
 }
 
-/** recipes 테이블에서 레시피 삭제. 없는 번호면 null, 있으면 삭제한 레시피 */
+/** 내 레시피 삭제. 없는 번호(또는 남의 레시피)면 null, 있으면 삭제한 레시피 */
 export async function removeRecipe(id: number): Promise<Recipe | null> {
+  const { db, userId } = await getUserDb();
   // 지운 행을 돌려받아, 없으면 이미 삭제된 레시피로 판단
-  const { data, error } = await supabase
+  const { data, error } = await db
     .from("recipes")
     .delete()
     .eq("id", id)
+    .eq("user_id", userId)
     .select(RECIPE_COLUMNS)
     .maybeSingle()
     .overrideTypes<RecipeRow | null, { merge: false }>();
@@ -125,10 +122,10 @@ export async function removeRecipe(id: number): Promise<Recipe | null> {
   return data ? toRecipe(data) : null;
 }
 
-/** 수정할 때 내 기존 레시피를 읽음 (캐시를 거치지 않고 recipes 테이블에서 바로). 남의 레시피면 undefined */
+/** 수정할 때 내 기존 레시피를 읽음 (목록을 거치지 않고 recipes 테이블에서 바로). 남의 레시피면 undefined */
 export async function readRecipe(id: number): Promise<Recipe | undefined> {
-  const userId = await getCurrentUserId();
-  const { data, error } = await supabase
+  const { db, userId } = await getUserDb();
+  const { data, error } = await db
     .from("recipes")
     .select(RECIPE_COLUMNS)
     .eq("id", id)

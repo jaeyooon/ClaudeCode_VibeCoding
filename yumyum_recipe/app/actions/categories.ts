@@ -1,9 +1,8 @@
 "use server";
 
-import { revalidatePath, updateTag } from "next/cache";
+import { revalidatePath } from "next/cache";
 import {
   addCategory,
-  CATEGORIES_TAG,
   CATEGORY_NAME_MAX,
   removeCategory,
   renameCategory,
@@ -36,8 +35,7 @@ export async function createCategory(
   const created = await addCategory(name);
   if (!created) return { ok: false, error: DUPLICATE_ERROR };
 
-  // 사이드바·카테고리 페이지·등록 폼이 새 목록을 바로 보도록 캐시 갱신
-  updateTag(CATEGORIES_TAG);
+  // 사이드바·카테고리 페이지·등록 폼이 새 목록을 바로 보도록 화면 갱신
   revalidatePath("/", "layout"); // 모든 페이지의 사이드바에 반영 (recipes.ts 주석 참고)
   return { ok: true };
 }
@@ -56,7 +54,6 @@ export async function updateCategory(
   if (result === "not-found") return { ok: false, error: "이미 삭제되었거나 없는 카테고리입니다." };
   if (result === "duplicate") return { ok: false, error: DUPLICATE_ERROR };
 
-  updateTag(CATEGORIES_TAG);
   revalidatePath("/", "layout"); // 모든 페이지의 사이드바에 반영 (recipes.ts 주석 참고)
   return { ok: true };
 }
@@ -68,7 +65,6 @@ export async function deleteCategory(id: number): Promise<CategoryFormState> {
   const removed = await removeCategory(id);
   if (!removed) return { ok: false, error: "이미 삭제되었거나 없는 카테고리입니다." };
 
-  updateTag(CATEGORIES_TAG);
   revalidatePath("/", "layout"); // 모든 페이지의 사이드바에 반영 (recipes.ts 주석 참고)
   return { ok: true };
 }
