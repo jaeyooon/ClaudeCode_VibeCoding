@@ -1,6 +1,6 @@
 /**
- * 회원가입·로그인 API 응답 → 토스트에 보여 줄 한국어 문구.
- * /api/auth/signup, /api/auth/login은 Supabase Auth의 응답을 그대로 전달하므로, 여기서 Supabase 오류 코드를 해석함.
+ * 회원가입·로그인·비밀번호 재설정 API 응답 → 토스트에 보여 줄 한국어 문구.
+ * /api/auth/* 는 Supabase Auth의 응답을 그대로 전달하므로, 여기서 Supabase 오류 코드를 해석함.
  */
 const AUTH_ERRORS: Record<string, string> = {
   // 회원가입
@@ -15,6 +15,11 @@ const AUTH_ERRORS: Record<string, string> = {
   invalid_credentials: "이메일 또는 비밀번호가 올바르지 않습니다.",
   email_not_confirmed: "이메일 인증이 완료되지 않았습니다. 메일함에서 인증 링크를 눌러 주세요.",
   user_banned: "이용이 제한된 계정입니다.",
+  // 비밀번호 재설정
+  same_password: "기존 비밀번호와 다른 비밀번호를 입력해 주세요.",
+  session_not_found: "재설정 링크가 만료되었습니다. 비밀번호 찾기를 다시 진행해 주세요.",
+  session_expired: "재설정 링크가 만료되었습니다. 비밀번호 찾기를 다시 진행해 주세요.",
+  otp_expired: "재설정 링크가 만료되었습니다. 비밀번호 찾기를 다시 진행해 주세요.",
   // 공통
   validation_failed: "이메일 또는 비밀번호 형식이 올바르지 않습니다.",
   email_provider_disabled: "지금은 이메일로 이용할 수 없습니다.",
@@ -48,4 +53,12 @@ export function signupErrorMessage(status: number, body: Body): string {
 
 export function loginErrorMessage(status: number, body: Body): string {
   return authErrorMessage(status, body, "로그인에 실패했습니다. 잠시 후 다시 시도해 주세요.");
+}
+
+export function forgotPasswordErrorMessage(status: number, body: Body): string {
+  return authErrorMessage(status, body, "재설정 링크를 보내지 못했습니다. 잠시 후 다시 시도해 주세요.");
+}
+
+export function resetPasswordErrorMessage(status: number, body: Body): string {
+  return authErrorMessage(status, body, "비밀번호를 변경하지 못했습니다. 잠시 후 다시 시도해 주세요.");
 }

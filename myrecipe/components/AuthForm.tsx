@@ -13,6 +13,8 @@ type AuthFormProps = {
   onSubmit?: (e: FormEvent<HTMLFormElement>) => void;
   /** true면 버튼 비활성화 (입력이 덜 됐거나 처리 중일 때) */
   submitDisabled?: boolean;
+  /** 버튼 아래, footer 문구보다 위에 둘 링크 (로그인 페이지의 "비밀번호를 잊으셨나요?") */
+  topLink?: { href: string; label: string };
   /** 버튼 아래 링크 앞의 문구와 링크 */
   footerText: string;
   footerLinkLabel: string;
@@ -26,6 +28,7 @@ export default function AuthForm({
   submitLabel,
   onSubmit = (e) => e.preventDefault(),
   submitDisabled = false,
+  topLink,
   footerText,
   footerLinkLabel,
   footerHref,
@@ -48,12 +51,19 @@ export default function AuthForm({
         </button>
       </form>
 
-      <p className="text-center text-[13px] leading-[1.4] text-[var(--text-sub)]">
-        {footerText}{" "}
-        <Link href={footerHref} className="link font-bold">
-          {footerLinkLabel}
-        </Link>
-      </p>
+      <div className="flex flex-col items-center gap-2.5">
+        {topLink && (
+          <Link href={topLink.href} className="link text-[13px] leading-[1.4] font-bold">
+            {topLink.label}
+          </Link>
+        )}
+        <p className="text-center text-[13px] leading-[1.4] text-[var(--text-sub)]">
+          {footerText}{" "}
+          <Link href={footerHref} className="link font-bold">
+            {footerLinkLabel}
+          </Link>
+        </p>
+      </div>
     </div>
   );
 }

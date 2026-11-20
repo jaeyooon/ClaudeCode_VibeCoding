@@ -159,9 +159,16 @@ function RecipeFormBody({ mode, categories, recipe, onEdit, onCancel }: BodyProp
           maxLength={RECIPE_LIMITS.ingredients}
           defaultValue={values.ingredients}
           placeholder="예) 김치 200g, 돼지고기 150g, 두부 1/2모"
-          className="field"
+          // 보기 모드에서는 아래의 줄바꿈 칸으로 대신 보여 줌
+          className={`field ${readOnly ? "hidden" : ""}`}
           {...errorProps("ingredients", errors.ingredients)}
         />
+        {/* 보기 모드: 한 줄 입력칸은 긴 재료가 잘리므로 여러 줄로 전부 보여 줌 (모든 화면 크기) */}
+        {readOnly && (
+          <p className="field leading-[1.6] break-words whitespace-pre-wrap" aria-label="재료">
+            {values.ingredients}
+          </p>
+        )}
       </FormField>
 
       <FormField label="조리 순서" htmlFor="steps" error={errors.steps}>

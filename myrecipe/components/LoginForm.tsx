@@ -45,6 +45,7 @@ export default function LoginForm() {
         submitLabel={pending ? "로그인 중…" : "로그인"}
         onSubmit={handleSubmit}
         submitDisabled={!filled || pending}
+        topLink={{ href: "/forgot-password", label: "비밀번호를 잊으셨나요?" }}
         footerText="아직 계정이 없으신가요?"
         footerLinkLabel="회원가입"
         footerHref="/signup"
