@@ -13,10 +13,12 @@ import { useAddActions } from "./useAddActions";
  * 레시피 추가는 페이지 제목 줄의 "+ 레시피" 버튼으로 함.
  * 태블릿·데스크톱에서는 숨김: 사이드바 제목 옆 "+"가 카테고리 추가를,
  * 사용자 이름 옆 로그아웃 버튼(UserMenu)이 로그아웃을 대신함.
+ * 레시피 확인 페이지(/recipes/...)에서는 메뉴 전체를 숨김 (로그아웃을 보이지 않게 하면 남는 항목이 없음).
  */
 export default function MobileMenu() {
-  const { showCategory } = useAddActions();
+  const { showCategory, showLogout } = useAddActions();
   const [categoryModalOpen, setCategoryModalOpen] = useState(false);
+  if (!showLogout) return null;
 
   return (
     <>

@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { UserIcon } from "./icons";
 import LogoutButton from "./LogoutButton";
 
@@ -7,8 +8,11 @@ import LogoutButton from "./LogoutButton";
  * 헤더의 사용자 이름.
  *  - 태블릿·데스크톱(768px 이상): 이름 바로 옆에 로그아웃 버튼
  *  - 모바일: 이름만 표시 (로그아웃은 햄버거 메뉴 MobileMenu에 있음)
+ * 레시피 확인 페이지(/recipes/...)에서는 로그아웃 버튼을 숨김 (헤더에 "뒤로 가기"가 대신 나옴).
+ * usePathname을 쓰지만 UserGreeting이 Suspense 안에서 그리므로 따로 감싸지 않아도 됨
  */
 export default function UserMenu({ name, email }: { name: string; email: string }) {
+  const showLogout = !usePathname().startsWith("/recipes/");
   const label = (
     <>
       {/* flex: 아이콘(svg)이 글자 기준선에 붙어 위로 뜨지 않고 이름과 수직 중앙에 오도록 */}
@@ -33,7 +37,7 @@ export default function UserMenu({ name, email }: { name: string; email: string 
         <span className={`${labelClass} max-w-[200px]`} title={email}>
           {label}
         </span>
-        <LogoutButton inline />
+        {showLogout && <LogoutButton inline />}
       </div>
     </>
   );
