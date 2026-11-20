@@ -1,6 +1,8 @@
 import { cacheTag } from "next/cache";
+import { getCurrentUserId } from "./auth";
 import type { CategoryId, Recipe } from "./recipes";
 import { supabase } from "./supabase";
+import { createUserClient } from "./supabase-user";
 
 /**
  * 레시피 저장소 (서버 전용). Supabase recipes 테이블을 사용.
@@ -37,13 +39,22 @@ function toRecipe(row: RecipeRow): Recipe {
 
 export const RECIPES_TAG = "recipes";
 
-/** recipes 테이블의 전체 레시피 (최근 등록순) */
+/** 로그인한 유저의 전체 레시피 (최근 등록순) */
 export async function getRecipes(): Promise<Recipe[]> {
+  return getRecipesOf(await getCurrentUserId());
+}
+
+/**
+ * 유저별 레시피 목록. userId가 캐시 키에 들어가므로 계정이 바뀌면 캐시를 쓰지 않고 새로 불러옴.
+ * 다른 유저의 id를 넘겨 남의 데이터를 읽지 못하도록 export하지 않음 (lib/categories.ts와 같은 방식)
+ */
+async function getRecipesOf(userId: string): Promise<Recipe[]> {
   "use cache";
   cacheTag(RECIPES_TAG);
   const { data, error } = await supabase
     .from("recipes")
     .select(RECIPE_COLUMNS)
+    .eq("user_id", userId)
     .order("id", { ascending: false })
     .overrideTypes<RecipeRow[], { merge: false }>();
   if (error) throw new Error(`레시피 목록을 불러오지 못했습니다: ${error.message}`);
@@ -73,8 +84,10 @@ function toRow(input: RecipeInput): Omit<RecipeRow, "id" | "created_at"> {
   };
 }
 
-/** recipes 테이블에 새 레시피를 저장 (id·created_at은 DB가 채움) */
+/** recipes 테이블에 새 레시피를 저장 (id·created_at·user_id는 DB가 채움) */
 export async function addRecipe(input: RecipeInput): Promise<Recipe> {
+  // 로그인 세션을 보내야 DB가 user_id에 요청한 유저의 id를 넣음
+  const supabase = await createUserClient();
   const { data, error } = await supabase
     .from("recipes")
     .insert(toRow(input))
@@ -112,12 +125,14 @@ export async function removeRecipe(id: number): Promise<Recipe | null> {
   return data ? toRecipe(data) : null;
 }
 
-/** 수정할 때 기존 레시피를 읽음 (캐시를 거치지 않고 recipes 테이블에서 바로) */
+/** 수정할 때 내 기존 레시피를 읽음 (캐시를 거치지 않고 recipes 테이블에서 바로). 남의 레시피면 undefined */
 export async function readRecipe(id: number): Promise<Recipe | undefined> {
+  const userId = await getCurrentUserId();
   const { data, error } = await supabase
     .from("recipes")
     .select(RECIPE_COLUMNS)
     .eq("id", id)
+    .eq("user_id", userId)
     .maybeSingle()
     .overrideTypes<RecipeRow | null, { merge: false }>();
   if (error) throw new Error(`레시피를 불러오지 못했습니다: ${error.message}`);

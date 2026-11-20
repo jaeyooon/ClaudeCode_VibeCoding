@@ -3,15 +3,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import RecipeForm from "@/components/RecipeForm";
 import { getCategories } from "@/lib/categories";
-import { getRecipe, getRecipes } from "@/lib/recipe-store";
+import { getRecipe } from "@/lib/recipe-store";
 import { parseId } from "@/lib/recipes";
-
-// 빌드 시점의 레시피는 미리 생성. 이후 등록된 레시피는 첫 요청 때 생성됨
-export async function generateStaticParams() {
-  const recipes = await getRecipes();
-  // Cache Components에서는 최소 1개가 필요해 레시피가 없으면 자리표시 번호를 넘김 (없는 번호 → 404)
-  return recipes.length > 0 ? recipes.map((r) => ({ recipeId: String(r.id) })) : [{ recipeId: "0" }];
-}
 
 export async function generateMetadata({ params }: PageProps<"/recipes/[recipeId]">): Promise<Metadata> {
   const recipe = await findRecipe((await params).recipeId);

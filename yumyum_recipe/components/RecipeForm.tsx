@@ -21,9 +21,11 @@ type RecipeFormProps = {
   categories: Category[];
   /** 넘기면 보기 모드로 시작: 등록된 내용을 같은 양식에 채워 보여 주고, 수정·삭제 가능 */
   recipe?: Recipe;
+  /** 등록 폼에서 처음부터 골라 둘 카테고리 (카테고리 페이지의 "레시피 추가"로 들어온 경우) */
+  defaultCategoryId?: number;
 };
 
-export default function RecipeForm({ categories, recipe }: RecipeFormProps) {
+export default function RecipeForm({ categories, recipe, defaultCategoryId }: RecipeFormProps) {
   const [editing, setEditing] = useState(false);
   // 폼을 새로 그릴 때마다 증가 → 입력값·오류를 초기화
   const [session, setSession] = useState(0);
@@ -46,10 +48,12 @@ export default function RecipeForm({ categories, recipe }: RecipeFormProps) {
 
   return (
     <RecipeFormBody
-      key={`${version}-${session}`}
+      // 미리 고를 카테고리가 바뀌면(다른 카테고리에서 들어오면) 폼을 새로 그려 선택을 반영
+      key={`${version}-${defaultCategoryId ?? ""}-${session}`}
       mode={mode}
       categories={categories}
       recipe={recipe}
+      defaultCategoryId={defaultCategoryId}
       onEdit={() => setEditing(true)}
       onCancel={reset}
     />
@@ -63,7 +67,7 @@ type BodyProps = RecipeFormProps & {
   onCancel: () => void;
 };
 
-function RecipeFormBody({ mode, categories, recipe, onEdit, onCancel }: BodyProps) {
+function RecipeFormBody({ mode, categories, recipe, defaultCategoryId, onEdit, onCancel }: BodyProps) {
   const router = useRouter();
   const readOnly = mode === "view";
 
@@ -96,7 +100,12 @@ function RecipeFormBody({ mode, categories, recipe, onEdit, onCancel }: BodyProp
   const errors = state.errors ?? {};
   const values = state.values ?? {
     name: recipe?.name,
-    category: recipe?.categoryId != null ? String(recipe.categoryId) : undefined,
+    category:
+      recipe?.categoryId != null
+        ? String(recipe.categoryId)
+        : defaultCategoryId !== undefined
+          ? String(defaultCategoryId)
+          : undefined,
     ingredients: recipe?.ingredients,
     steps: recipe?.steps,
   };

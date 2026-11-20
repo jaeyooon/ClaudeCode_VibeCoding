@@ -3,16 +3,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CategoryActions from "@/components/CategoryActions";
 import RecipeSection from "@/components/RecipeSection";
-import { getCategories, getCategory } from "@/lib/categories";
+import { getCategory } from "@/lib/categories";
 import { getRecipesByCategory } from "@/lib/recipe-store";
 import { parseCategoryId } from "@/lib/recipes";
-
-// 빌드 시점의 카테고리는 미리 생성. 이후 추가된 카테고리는 첫 요청 때 생성됨
-export async function generateStaticParams() {
-  const categories = await getCategories();
-  // Cache Components에서는 최소 1개가 필요해 카테고리가 없으면 자리표시 번호를 넘김 (없는 번호 → 404)
-  return categories.length > 0 ? categories.map((c) => ({ categoryId: String(c.id) })) : [{ categoryId: "0" }];
-}
 
 export async function generateMetadata({
   params,
@@ -24,7 +17,8 @@ export async function generateMetadata({
 
 /**
  * params는 Suspense 안에서 기다려야 함 (Cache Components + Partial Prefetching).
- * 빌드 때 몰랐던 카테고리도 페이지 틀을 먼저 보여 주고 내용을 이어서 채움.
+ * 카테고리·레시피는 로그인한 유저의 것만 불러오므로(쿠키 확인) 빌드 때 미리 만들지 않고,
+ * 요청 때 페이지 틀을 먼저 보여 주고 내용을 이어서 채움.
  */
 export default function CategoryPage({ params }: PageProps<"/category/[categoryId]">) {
   return (
@@ -42,6 +36,7 @@ async function CategoryContent({ params }: Pick<PageProps<"/category/[categoryId
     <RecipeSection
       title={category.name}
       recipes={await getRecipesByCategory(category.id)}
+      categoryId={category.id}
       // 모바일에서만 제목 오른쪽에 수정·삭제 버튼 (데스크톱은 사이드바에서)
       actions={<CategoryActions category={category} />}
     />

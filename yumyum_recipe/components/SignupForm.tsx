@@ -1,14 +1,12 @@
 "use client";
 
 import { useState, useTransition, type FormEvent } from "react";
-import { useRouter } from "next/navigation";
 import { signupErrorMessage } from "@/lib/auth-errors";
 import AuthForm from "./AuthForm";
 import FormField from "./FormField";
 import Toast, { type ToastMessage } from "./Toast";
 
 export default function SignupForm() {
-  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [passwordConfirm, setPasswordConfirm] = useState("");
@@ -37,7 +35,8 @@ export default function SignupForm() {
         // 응답은 Supabase Auth가 보낸 상태 코드·본문 그대로 (입력 검사 실패만 400 { error })
         const res = await fetch("/api/auth/signup", { method: "POST", body: formData });
         if (res.ok) {
-          router.push("/");
+          // 페이지를 새로 불러와, 브라우저에 남아 있던 이전 계정의 화면·데이터를 비우고 처음부터 다시 불러옴
+          window.location.replace("/");
           return;
         }
         const body = await res.json().catch(() => null);
