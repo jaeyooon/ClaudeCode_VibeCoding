@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import CategoryModal from "./CategoryModal";
 import HoverMenu from "./HoverMenu";
 import { MenuIcon } from "./icons";
@@ -9,22 +8,22 @@ import LogoutButton from "./LogoutButton";
 import { useAddActions } from "./useAddActions";
 
 /**
- * 모바일·태블릿(1024px 미만) 헤더 오른쪽 끝의 햄버거 메뉴.
- * 누르면 "+ 카테고리", "+ 레시피", "로그아웃"이 차례로 나타남 (마우스를 올려도 열리지 않음).
- * 데스크톱에서는 숨기고 "+" 메뉴(AddMenu)와 사용자 메뉴(UserMenu)가 대신함.
+ * 모바일(768px 미만) 헤더 오른쪽 끝의 햄버거 메뉴.
+ * 누르면 "+ 카테고리", "로그아웃"이 차례로 나타남 (마우스를 올려도 열리지 않음).
+ * 레시피 추가는 페이지 제목 줄의 "+ 레시피" 버튼으로 함.
+ * 태블릿·데스크톱에서는 숨김: 사이드바 제목 옆 "+"가 카테고리 추가를,
+ * 사용자 이름 옆 로그아웃 버튼(UserMenu)이 로그아웃을 대신함.
  */
 export default function MobileMenu() {
-  const { showCategory, showRecipe } = useAddActions();
+  const { showCategory } = useAddActions();
   const [categoryModalOpen, setCategoryModalOpen] = useState(false);
-
-  const itemClass = "btn w-full justify-start px-4 py-2.5 text-[14px] whitespace-nowrap";
 
   return (
     <>
       <HoverMenu
         align="end"
         openOnHover={false}
-        className="shrink-0 lg:hidden"
+        className="shrink-0 md:hidden"
         triggerLabel="메뉴"
         triggerClassName="btn btn-secondary h-9 w-9 shrink-0 p-0"
         trigger={<MenuIcon />}
@@ -32,25 +31,22 @@ export default function MobileMenu() {
         {(close) => (
           <div className="flex min-w-[168px] flex-col gap-1.5">
             {showCategory && (
-              <button
-                type="button"
-                onClick={() => {
-                  close();
-                  setCategoryModalOpen(true);
-                }}
-                aria-haspopup="dialog"
-                className={`${itemClass} btn-secondary`}
-              >
-                + 카테고리
-              </button>
+              <div className="flex flex-col gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    close();
+                    setCategoryModalOpen(true);
+                  }}
+                  aria-haspopup="dialog"
+                  className="btn btn-secondary w-full justify-start px-4 py-2.5 text-[14px] whitespace-nowrap"
+                >
+                  + 카테고리
+                </button>
+                {/* "+ 카테고리"와 로그아웃 사이 구분선 */}
+                <hr className="my-0.5 border-[var(--border)]" />
+              </div>
             )}
-            {showRecipe && (
-              <Link href="/new" onClick={close} className={`${itemClass} btn-primary`}>
-                + 레시피
-              </Link>
-            )}
-            {/* 추가 버튼들과 로그아웃 사이 구분선 */}
-            {(showCategory || showRecipe) && <hr className="my-0.5 border-[var(--border)]" />}
             <LogoutButton />
           </div>
         )}

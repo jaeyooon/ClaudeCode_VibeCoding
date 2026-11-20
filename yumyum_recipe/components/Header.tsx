@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import Logo from "./Logo";
-import AddMenu from "./AddMenu";
 import BackButton from "./BackButton";
 import MobileMenu from "./MobileMenu";
 import UserGreeting from "./UserGreeting";
@@ -18,10 +17,8 @@ export default function Header() {
           </Suspense>
           {/* 버튼들은 usePathname으로 표시 여부를 정하므로 Suspense로 감쌈 (Sidebar 주석 참고) */}
           <Suspense fallback={null}>
-            {/* 데스크톱(1024px 이상): "+" 버튼에 마우스를 올리면 "+ 카테고리", "+ 레시피"가 아래로 나타남 */}
-            <AddMenu />
             <BackButton />
-            {/* 모바일·태블릿(1024px 미만): 햄버거 메뉴에 "+ 카테고리", "+ 레시피", "로그아웃" */}
+            {/* 모바일(768px 미만)만: 햄버거 메뉴에 "+ 카테고리", "로그아웃" */}
             <MobileMenu />
           </Suspense>
         </div>

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import type { Recipe } from "@/lib/recipes";
 import RecipeGrid from "./RecipeGrid";
 
@@ -7,7 +8,9 @@ type RecipeSectionProps = {
   recipes: Recipe[];
   /** 제목(레시피 개수) 오른쪽에 둘 버튼 (카테고리 페이지의 모바일 수정·삭제) */
   actions?: ReactNode;
-  /** 카테고리 페이지의 카테고리 번호 (레시피가 없을 때 "레시피 추가"에서 미리 선택) */
+  /**
+   * 카테고리 페이지의 카테고리 번호. 넘기면 제목 줄의 "+ 레시피"로 간 등록 폼에서 이 카테고리를 미리 선택
+   */
   categoryId?: number;
 };
 
@@ -23,8 +26,16 @@ export default function RecipeSection({ title, recipes, actions, categoryId }: R
           </span>
         </h1>
         {actions}
+        {/* 인덱스·카테고리 페이지 공통: 제목 줄 오른쪽 끝의 레시피 등록 버튼 */}
+        <Link
+          href={categoryId === undefined ? "/new" : `/new?category=${categoryId}`}
+          aria-label={categoryId === undefined ? "레시피 추가" : `${title} 카테고리에 레시피 추가`}
+          className="btn btn-primary ml-auto shrink-0 px-3.5 py-2 text-[14px] whitespace-nowrap"
+        >
+          + 레시피
+        </Link>
       </div>
-      <RecipeGrid recipes={recipes} categoryId={categoryId} />
+      <RecipeGrid recipes={recipes} />
     </section>
   );
 }

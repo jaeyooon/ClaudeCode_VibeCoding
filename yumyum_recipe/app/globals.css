@@ -187,7 +187,7 @@ body {
   opacity: 0.8;
 }
 
-/* ===== 헤더 드롭다운 메뉴 (HoverMenu: 사용자 메뉴, + 메뉴) ===== */
+/* ===== 헤더 드롭다운 메뉴 (HoverMenu: 모바일 햄버거 메뉴) ===== */
 .hover-menu {
   position: relative;
 }
@@ -252,6 +252,12 @@ body {
 .hover-menu-item:disabled {
   cursor: not-allowed;
   opacity: 0.6;
+}
+/* 태블릿·데스크톱 헤더의 사용자 이름 옆 로그아웃 버튼: 메뉴 한 줄이 아니라 글자 크기만큼만 */
+.hover-menu-item-inline {
+  width: auto;
+  padding: 6px 10px;
+  font-size: 13px;
 }
 
 /* ===== 형광펜 표시 (글자 아래쪽 절반에 노란 형광펜을 그은 듯이) ===== */

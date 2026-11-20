@@ -25,7 +25,7 @@ export default function NewRecipePage({ searchParams }: PageProps<"/new">) {
 
 async function NewRecipeForm({ searchParams }: Pick<PageProps<"/new">, "searchParams">) {
   const categories = await getCategories();
-  // ?category=번호 로 들어오면(카테고리 페이지의 "레시피 추가") 그 카테고리를 미리 선택.
+  // ?category=번호 로 들어오면(카테고리 페이지의 "+ 레시피") 그 카테고리를 미리 선택.
   // 내 카테고리에 없는 번호면 무시
   const id = parseCategoryId((await searchParams).category);
   const defaultCategoryId = categories.some((c) => c.id === id) ? id! : undefined;

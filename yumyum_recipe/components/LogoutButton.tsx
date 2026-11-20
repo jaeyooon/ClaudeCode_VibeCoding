@@ -4,8 +4,11 @@ import { useState, useTransition } from "react";
 import { LogoutIcon } from "./icons";
 import Toast, { type ToastMessage } from "./Toast";
 
-/** 사용자 메뉴(UserMenu) 안의 로그아웃 버튼. 누르면 실제로 로그아웃하고 로그인 페이지로 이동 */
-export default function LogoutButton() {
+/**
+ * 로그아웃 버튼. 누르면 실제로 로그아웃하고 로그인 페이지로 이동.
+ * inline: 태블릿·데스크톱 헤더의 사용자 이름 옆에 놓는 작은 버튼 (기본은 햄버거 메뉴 안의 한 줄 항목)
+ */
+export default function LogoutButton({ inline = false }: { inline?: boolean }) {
   const [pending, startTransition] = useTransition();
   const [toast, setToast] = useState<ToastMessage | null>(null);
 
@@ -28,7 +31,12 @@ export default function LogoutButton() {
   return (
     <>
       <Toast toast={toast} onClose={() => setToast(null)} />
-      <button type="button" onClick={logout} disabled={pending} className="hover-menu-item">
+      <button
+        type="button"
+        onClick={logout}
+        disabled={pending}
+        className={inline ? "hover-menu-item hover-menu-item-inline" : "hover-menu-item"}
+      >
         <LogoutIcon />
         {pending ? "로그아웃 중…" : "로그아웃"}
       </button>

@@ -21,7 +21,7 @@ type RecipeFormProps = {
   categories: Category[];
   /** 넘기면 보기 모드로 시작: 등록된 내용을 같은 양식에 채워 보여 주고, 수정·삭제 가능 */
   recipe?: Recipe;
-  /** 등록 폼에서 처음부터 골라 둘 카테고리 (카테고리 페이지의 "레시피 추가"로 들어온 경우) */
+  /** 등록 폼에서 처음부터 골라 둘 카테고리 (카테고리 페이지의 "+ 레시피"로 들어온 경우) */
   defaultCategoryId?: number;
 };
 

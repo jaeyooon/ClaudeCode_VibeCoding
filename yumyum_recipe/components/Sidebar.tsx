@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import type { Category } from "@/lib/recipes";
 import CategoryModal from "./CategoryModal";
 import DeleteCategoryModal from "./DeleteCategoryModal";
-import { PencilIcon, TrashIcon } from "./icons";
+import { PencilIcon, PlusIcon, TrashIcon } from "./icons";
 
 type LinkProps = { href: string; label: string; className?: string };
 
@@ -43,11 +43,25 @@ const actionButtonClass = "nav-action flex h-7 w-7 items-center justify-center r
 export default function Sidebar({ categories }: { categories: Category[] }) {
   const [editTarget, setEditTarget] = useState<Category | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<Category | null>(null);
+  const [addOpen, setAddOpen] = useState(false);
 
   return (
     <aside className="shrink-0 md:w-[200px]">
       <nav className="card flex gap-1 overflow-x-auto p-2 md:sticky md:top-[92px] md:flex-col md:p-3">
-        <p className="hidden px-4 pt-1 pb-2 text-[13px] font-bold text-[var(--text-sub)] md:block">카테고리</p>
+        {/* 데스크톱 세로 메뉴의 제목 + 카테고리 추가 버튼 (모바일 가로 목록에서는 숨김 → 햄버거 메뉴의 "+ 카테고리") */}
+        <div className="hidden items-center justify-between pt-0.5 pr-1.5 pb-1.5 pl-4 md:flex">
+          <p className="text-[13px] font-bold text-[var(--text-sub)]">카테고리</p>
+          <button
+            type="button"
+            onClick={() => setAddOpen(true)}
+            aria-label="카테고리 추가"
+            title="카테고리 추가"
+            aria-haspopup="dialog"
+            className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-[8px] text-[var(--text-sub)] transition-colors hover:bg-[var(--tag-bg)] hover:text-[var(--accent-text)]"
+          >
+            <PlusIcon />
+          </button>
+        </div>
         <SidebarLink href="/" label="전체" />
         <ul className="flex gap-1 md:flex-col">
           {categories.map((category) => (
@@ -81,6 +95,7 @@ export default function Sidebar({ categories }: { categories: Category[] }) {
           ))}
         </ul>
       </nav>
+      <CategoryModal open={addOpen} onClose={() => setAddOpen(false)} />
       <CategoryModal open={editTarget !== null} category={editTarget} onClose={() => setEditTarget(null)} />
       <DeleteCategoryModal category={deleteTarget} onClose={() => setDeleteTarget(null)} />
     </aside>
