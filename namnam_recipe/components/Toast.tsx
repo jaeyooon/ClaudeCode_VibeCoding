@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useEffectEvent } from "react";
+import { useEffect, useEffectEvent, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 
 export type ToastMessage = {
@@ -16,9 +16,18 @@ type ToastProps = {
   duration?: number;
 };
 
+const noopSubscribe = () => () => {};
+
 /** 화면 중앙 상단에 잠깐 나타나는 오류 알림 */
 export default function Toast({ toast, onClose, duration = 3000 }: ToastProps) {
   const close = useEffectEvent(onClose);
+  // 서버 렌더링 중에는 document가 없으므로, 브라우저에서 화면이 뜬 뒤에만 그림
+  // (페이지가 처음부터 오류 토스트를 띄우는 경우: 카카오 로그인 실패 후 돌아온 로그인 페이지)
+  const mounted = useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false,
+  );
 
   useEffect(() => {
     if (!toast) return;
@@ -26,7 +35,7 @@ export default function Toast({ toast, onClose, duration = 3000 }: ToastProps) {
     return () => clearTimeout(timer);
   }, [toast, duration]);
 
-  if (!toast) return null;
+  if (!toast || !mounted) return null;
 
   // body에 바로 그려서, 숨겨지거나 transform이 걸린 부모(예: 사용자 메뉴) 안에서 띄워도 화면 위쪽 가운데에 보이게 함
   return createPortal(

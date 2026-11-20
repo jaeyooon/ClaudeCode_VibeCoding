@@ -15,6 +15,8 @@ type AuthFormProps = {
   submitDisabled?: boolean;
   /** 버튼 아래, footer 문구보다 위에 둘 링크 (로그인 페이지의 "비밀번호를 잊으셨나요?") */
   topLink?: { href: string; label: string };
+  /** 제출 버튼 바로 아래에 둘 내용 (로그인 페이지의 카카오 로그인 버튼) */
+  belowSubmit?: ReactNode;
   /** 버튼 아래 링크 앞의 문구와 링크 */
   footerText: string;
   footerLinkLabel: string;
@@ -29,6 +31,7 @@ export default function AuthForm({
   onSubmit = (e) => e.preventDefault(),
   submitDisabled = false,
   topLink,
+  belowSubmit,
   footerText,
   footerLinkLabel,
   footerHref,
@@ -42,13 +45,16 @@ export default function AuthForm({
 
       <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
         {children}
-        <button
-          type="submit"
-          disabled={submitDisabled}
-          className="btn btn-primary mt-1 w-full px-6 py-3.5 text-[16px]"
-        >
-          {submitLabel}
-        </button>
+        <div className="mt-1 flex flex-col gap-3">
+          <button
+            type="submit"
+            disabled={submitDisabled}
+            className="btn btn-primary w-full px-6 py-3.5 text-[16px]"
+          >
+            {submitLabel}
+          </button>
+          {belowSubmit}
+        </div>
       </form>
 
       <div className="flex flex-col items-center gap-2.5">

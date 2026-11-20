@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { loginErrorMessage } from "@/lib/auth-errors";
 import AuthForm from "./AuthForm";
 import FormField from "./FormField";
+import KakaoLoginButton from "./KakaoLoginButton";
 import Toast, { type ToastMessage } from "./Toast";
 
 export default function LoginForm() {
@@ -46,6 +47,9 @@ export default function LoginForm() {
         onSubmit={handleSubmit}
         submitDisabled={!filled || pending}
         topLink={{ href: "/forgot-password", label: "비밀번호를 잊으셨나요?" }}
+        belowSubmit={
+          <KakaoLoginButton onError={(text) => setToast({ id: Date.now(), text })} />
+        }
         footerText="아직 계정이 없으신가요?"
         footerLinkLabel="회원가입"
         footerHref="/signup"

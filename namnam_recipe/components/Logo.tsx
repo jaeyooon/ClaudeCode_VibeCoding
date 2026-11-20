@@ -20,7 +20,7 @@ export default function Logo({ large = false, compact = false }: LogoProps) {
           strokeWidth={1.6}
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="h-[25px] w-[25px]"
+          className="h-[28px] w-[28px]"
           aria-hidden="true"
         >
           {/* cute cat: 둥근 얼굴 + 뾰족 귀 */}
