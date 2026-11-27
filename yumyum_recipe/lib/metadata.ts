@@ -15,8 +15,8 @@ export const SITE_URL =
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : "http://localhost:3000");
 
-/** 링크 공유 시 보이는 썸네일 (public/thumbnail.jpg, 1376x768) */
-const OG_IMAGE = { url: "/thumbnail.jpg", width: 1376, height: 768, alt: APP_NAME };
+/** 링크 공유 시 보이는 썸네일 (public/thumbnail.png, 1376x768) */
+const OG_IMAGE = { url: "/thumbnail.png", width: 1376, height: 768, type: "image/png", alt: APP_NAME };
 
 type PageMetadataOptions = {
   /** 페이지 제목. 탭 제목은 "제목 | 냠냠 레시피"(app/layout.tsx의 title.template). 없으면 앱 이름만 */

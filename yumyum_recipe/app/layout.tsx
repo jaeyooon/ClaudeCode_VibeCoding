@@ -9,7 +9,7 @@ import "./globals.css";
  */
 export const metadata: Metadata = {
   ...pageMetadata(),
-  // 오픈 그래프 이미지(/thumbnail.jpg) 같은 상대 경로를 이 주소 기준의 절대 주소로 바꿈
+  // 오픈 그래프 이미지(/thumbnail.png) 같은 상대 경로를 이 주소 기준의 절대 주소로 바꿈
   metadataBase: new URL(SITE_URL),
   // 각 페이지는 자기 제목만 적으면 "로그인 | 냠냠 레시피"처럼 앱 이름이 붙음.
   // 제목이 없는 페이지(인덱스 등)는 앱 이름만 표시
