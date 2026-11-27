@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import CategoryModal from "@/components/category/CategoryModal";
 import HoverMenu from "./HoverMenu";
 import { MenuIcon } from "@/components/ui/icons";
@@ -9,7 +10,7 @@ import { useAddActions } from "./useAddActions";
 
 /**
  * 모바일(768px 미만) 헤더 오른쪽 끝의 햄버거 메뉴.
- * 누르면 "+ 카테고리", "로그아웃"이 차례로 나타남 (마우스를 올려도 열리지 않음).
+ * 누르면 "+ 카테고리", "로그아웃", "개인정보 처리방침"(회색 링크)이 차례로 나타남 (마우스를 올려도 열리지 않음).
  * 레시피 추가는 페이지 제목 줄의 "+ 레시피" 버튼으로 함.
  * 태블릿·데스크톱에서는 숨김: 사이드바 제목 옆 "+"가 카테고리 추가를,
  * 사용자 이름 옆 로그아웃 버튼(UserMenu)이 로그아웃을 대신함.
@@ -50,6 +51,14 @@ export default function MobileMenu() {
               </div>
             )}
             <LogoutButton />
+            {/* 태블릿·데스크톱에서는 사이드바 아래에 표시 */}
+            <Link
+              href="/privacy"
+              onClick={close}
+              className="px-3 pt-1 pb-0.5 text-[13px] text-[var(--text-sub)] hover:underline"
+            >
+              개인정보 처리방침
+            </Link>
           </div>
         )}
       </HoverMenu>

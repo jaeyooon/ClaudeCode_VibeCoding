@@ -47,7 +47,8 @@ export default function Sidebar({ categories }: { categories: Category[] }) {
 
   return (
     <aside className="shrink-0 md:w-[200px]">
-      <nav className="card flex gap-1 overflow-x-auto p-2 md:sticky md:top-[92px] md:flex-col md:p-3">
+      {/* 태블릿·데스크톱: 카테고리가 많아도 화면 좌측 하단의 개인정보 처리방침 링크를 가리지 않도록 높이 제한 */}
+      <nav className="card flex gap-1 overflow-x-auto p-2 md:sticky md:top-[92px] md:max-h-[calc(100dvh-92px-64px)] md:flex-col md:overflow-y-auto md:p-3">
         {/* 데스크톱 세로 메뉴의 제목 + 카테고리 추가 버튼 (모바일 가로 목록에서는 숨김 → 햄버거 메뉴의 "+ 카테고리") */}
         <div className="hidden items-center justify-between pt-0.5 pr-1.5 pb-1.5 pl-4 md:flex">
           <p className="text-[13px] font-bold text-[var(--text-sub)]">카테고리</p>
@@ -95,6 +96,16 @@ export default function Sidebar({ categories }: { categories: Category[] }) {
           ))}
         </ul>
       </nav>
+      {/*
+        태블릿·데스크톱: 화면 좌측 하단에 고정. 가로 위치는 콘텐츠 영역(최대 1120px, 좌우 여백 20px)의 왼쪽 끝 = 사이드바 열에 맞춤.
+        모바일에서는 숨김 → 햄버거 메뉴(MobileMenu)의 로그아웃 아래
+      */}
+      <Link
+        href="/privacy"
+        className="fixed bottom-6 left-[max(20px,calc((100vw_-_1120px)/2_+_20px))] hidden pl-7 text-[13px] text-[var(--text-sub)] hover:underline md:block"
+      >
+        개인정보 처리방침
+      </Link>
       <CategoryModal open={addOpen} onClose={() => setAddOpen(false)} />
       <CategoryModal open={editTarget !== null} category={editTarget} onClose={() => setEditTarget(null)} />
       <DeleteCategoryModal category={deleteTarget} onClose={() => setDeleteTarget(null)} />

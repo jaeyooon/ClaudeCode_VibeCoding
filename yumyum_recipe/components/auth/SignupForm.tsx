@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition, type FormEvent } from "react";
+import Link from "next/link";
 import { signupErrorMessage } from "@/lib/auth-errors";
 import AuthForm from "./AuthForm";
 import FormField from "@/components/ui/FormField";
@@ -57,6 +58,14 @@ export default function SignupForm() {
         footerText="이미 계정이 있으신가요?"
         footerLinkLabel="로그인"
         footerHref="/login"
+        belowSubmit={
+          <Link
+            href="/privacy"
+            className="self-center text-[13px] leading-[1.4] text-[var(--text-sub)] hover:underline"
+          >
+            개인정보 처리방침
+          </Link>
+        }
       >
         <FormField label="이메일" htmlFor="email">
           <input
