@@ -3,9 +3,9 @@
 import { useState, useTransition, type FormEvent } from "react";
 import { loginErrorMessage } from "@/lib/auth-errors";
 import AuthForm from "./AuthForm";
-import FormField from "./FormField";
+import FormField from "@/components/ui/FormField";
 import KakaoLoginButton from "./KakaoLoginButton";
-import Toast, { type ToastMessage } from "./Toast";
+import Toast, { type ToastMessage } from "@/components/ui/Toast";
 
 export default function LoginForm() {
   const [email, setEmail] = useState("");

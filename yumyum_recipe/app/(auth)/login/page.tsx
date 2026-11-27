@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { Suspense } from "react";
-import LoginForm from "@/components/LoginForm";
-import OAuthErrorToast from "@/components/OAuthErrorToast";
+import LoginForm from "@/components/auth/LoginForm";
+import OAuthErrorToast from "@/components/auth/OAuthErrorToast";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "로그인",
-};
+  description: "냠냠 레시피에 로그인하고 저장해 둔 나만의 레시피를 확인하세요.",
+  path: "/login",
+});
 
 export default function LoginPage() {
   return (

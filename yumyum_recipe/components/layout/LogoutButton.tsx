@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { LogoutIcon } from "./icons";
-import Toast, { type ToastMessage } from "./Toast";
+import { LogoutIcon } from "@/components/ui/icons";
+import Toast, { type ToastMessage } from "@/components/ui/Toast";
 
 /**
  * 로그아웃 버튼. 누르면 실제로 로그아웃하고 로그인 페이지로 이동.

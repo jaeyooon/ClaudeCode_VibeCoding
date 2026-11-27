@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { Category } from "@/lib/recipes";
 import CategoryModal from "./CategoryModal";
 import DeleteCategoryModal from "./DeleteCategoryModal";
-import { PencilIcon, TrashIcon } from "./icons";
+import { PencilIcon, TrashIcon } from "@/components/ui/icons";
 
 /**
  * 모바일(768px 미만) 카테고리 페이지 제목 오른쪽의 수정·삭제 버튼.

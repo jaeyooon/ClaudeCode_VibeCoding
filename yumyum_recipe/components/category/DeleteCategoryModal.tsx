@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { deleteCategory } from "@/app/actions/categories";
 import type { Category } from "@/lib/recipes";
-import ConfirmDeleteModal from "./ConfirmDeleteModal";
+import ConfirmDeleteModal from "@/components/ui/ConfirmDeleteModal";
 
 type DeleteCategoryModalProps = {
   /** 삭제할 카테고리. null이면 닫힘 */

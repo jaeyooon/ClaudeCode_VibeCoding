@@ -4,8 +4,8 @@ import { useState, useTransition, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { forgotPasswordErrorMessage } from "@/lib/auth-errors";
 import AuthForm from "./AuthForm";
-import FormField from "./FormField";
-import Toast, { type ToastMessage } from "./Toast";
+import FormField from "@/components/ui/FormField";
+import Toast, { type ToastMessage } from "@/components/ui/Toast";
 
 /**
  * 비밀번호 찾기: 이메일을 입력하면 비밀번호 재설정 링크를 보냄.

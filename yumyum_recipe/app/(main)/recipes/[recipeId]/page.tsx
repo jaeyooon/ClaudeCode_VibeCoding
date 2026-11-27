@@ -1,7 +1,8 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { notFound } from "next/navigation";
-import RecipeForm from "@/components/RecipeForm";
+import RecipeForm from "@/components/recipe/RecipeForm";
 import { getCategories } from "@/lib/categories";
 import { getRecipe } from "@/lib/recipe-store";
 import { parseId } from "@/lib/recipes";
@@ -9,7 +10,13 @@ import { parseId } from "@/lib/recipes";
 export async function generateMetadata({ params }: PageProps<"/recipes/[recipeId]">): Promise<Metadata> {
   const recipe = await findRecipe((await params).recipeId);
   // 없는 레시피면 제목을 비워 앱 이름만 표시 (app/layout.tsx의 title.default)
-  return recipe ? { title: recipe.name } : {};
+  return recipe
+    ? pageMetadata({
+        title: recipe.name,
+        description: `${recipe.name} 레시피의 재료와 조리 순서`,
+        path: `/recipes/${recipe.id}`,
+      })
+    : {};
 }
 
 /** params는 Suspense 안에서 기다림 (카테고리 페이지와 같은 이유) */

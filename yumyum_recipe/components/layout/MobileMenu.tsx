@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import CategoryModal from "./CategoryModal";
+import CategoryModal from "@/components/category/CategoryModal";
 import HoverMenu from "./HoverMenu";
-import { MenuIcon } from "./icons";
+import { MenuIcon } from "@/components/ui/icons";
 import LogoutButton from "./LogoutButton";
 import { useAddActions } from "./useAddActions";
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { UserIcon } from "./icons";
+import { UserIcon } from "@/components/ui/icons";
 import LogoutButton from "./LogoutButton";
 
 /**

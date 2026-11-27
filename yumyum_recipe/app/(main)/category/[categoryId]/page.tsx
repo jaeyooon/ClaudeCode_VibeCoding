@@ -1,8 +1,9 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { notFound } from "next/navigation";
-import CategoryActions from "@/components/CategoryActions";
-import RecipeSection from "@/components/RecipeSection";
+import CategoryActions from "@/components/category/CategoryActions";
+import RecipeSection from "@/components/recipe/RecipeSection";
 import { getCategory } from "@/lib/categories";
 import { getRecipesByCategory } from "@/lib/recipe-store";
 import { parseCategoryId } from "@/lib/recipes";
@@ -12,7 +13,13 @@ export async function generateMetadata({
 }: PageProps<"/category/[categoryId]">): Promise<Metadata> {
   const category = await findCategory((await params).categoryId);
   // 없는 카테고리면 제목을 비워 앱 이름만 표시 (app/layout.tsx의 title.default)
-  return category ? { title: category.name } : {};
+  return category
+    ? pageMetadata({
+        title: category.name,
+        description: `${category.name} 카테고리에 저장한 레시피 모음`,
+        path: `/category/${category.id}`,
+      })
+    : {};
 }
 
 /**

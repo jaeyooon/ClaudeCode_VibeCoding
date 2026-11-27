@@ -3,7 +3,7 @@
 import { useActionState, useRef, type FormEvent } from "react";
 import { createCategory, updateCategory, type CategoryFormState } from "@/app/actions/categories";
 import type { Category } from "@/lib/recipes";
-import Modal from "./Modal";
+import Modal from "@/components/ui/Modal";
 
 type CategoryModalProps = {
   open: boolean;

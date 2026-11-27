@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import Toast, { type ToastMessage } from "./Toast";
+import Toast, { type ToastMessage } from "@/components/ui/Toast";
 
 /**
  * 카카오 로그인 실패·취소 후 /auth/callback 에서 /login?error=oauth 로 돌아왔을 때 오류 알림.

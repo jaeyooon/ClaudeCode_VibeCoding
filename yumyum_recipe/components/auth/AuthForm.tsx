@@ -2,7 +2,7 @@
 
 import type { FormEvent, ReactNode } from "react";
 import Link from "next/link";
-import Logo from "./Logo";
+import Logo from "@/components/layout/Logo";
 
 type AuthFormProps = {
   submitLabel: string;

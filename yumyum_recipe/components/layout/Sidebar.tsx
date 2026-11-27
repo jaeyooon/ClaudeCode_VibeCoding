@@ -4,9 +4,9 @@ import { Suspense, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Category } from "@/lib/recipes";
-import CategoryModal from "./CategoryModal";
-import DeleteCategoryModal from "./DeleteCategoryModal";
-import { PencilIcon, PlusIcon, TrashIcon } from "./icons";
+import CategoryModal from "@/components/category/CategoryModal";
+import DeleteCategoryModal from "@/components/category/DeleteCategoryModal";
+import { PencilIcon, PlusIcon, TrashIcon } from "@/components/ui/icons";
 
 type LinkProps = { href: string; label: string; className?: string };
 

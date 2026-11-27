@@ -1,6 +1,10 @@
 import { Suspense } from "react";
-import RecipeSection from "@/components/RecipeSection";
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
+import RecipeSection from "@/components/recipe/RecipeSection";
 import { getRecipes } from "@/lib/recipe-store";
+
+export const metadata: Metadata = pageMetadata({ path: "/" });
 
 export default function Home() {
   // 레시피는 로그인한 유저의 것만 불러오므로(쿠키 확인) Suspense로 감쌈

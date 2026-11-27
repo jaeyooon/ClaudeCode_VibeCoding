@@ -1,12 +1,15 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import RecipeForm from "@/components/RecipeForm";
+import { pageMetadata } from "@/lib/metadata";
+import RecipeForm from "@/components/recipe/RecipeForm";
 import { getCategories } from "@/lib/categories";
 import { parseCategoryId } from "@/lib/recipes";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "새 레시피 등록",
-};
+  description: "재료와 조리 순서, 참고할 유튜브 영상을 담아 새 레시피를 등록하세요.",
+  path: "/new",
+});
 
 export default function NewRecipePage({ searchParams }: PageProps<"/new">) {
   return (

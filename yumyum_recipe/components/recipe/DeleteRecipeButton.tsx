@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { deleteRecipe } from "@/app/actions/recipes";
-import ConfirmDeleteModal from "./ConfirmDeleteModal";
-import { TrashIcon } from "./icons";
+import ConfirmDeleteModal from "@/components/ui/ConfirmDeleteModal";
+import { TrashIcon } from "@/components/ui/icons";
 
 /**
  * 레시피 카드 우측 상단의 삭제(휴지통) 버튼.

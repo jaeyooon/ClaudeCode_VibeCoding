@@ -1,6 +1,6 @@
 import { Suspense, type ReactNode } from "react";
-import Header from "@/components/Header";
-import Sidebar from "@/components/Sidebar";
+import Header from "@/components/layout/Header";
+import Sidebar from "@/components/layout/Sidebar";
 import { getCategories } from "@/lib/categories";
 
 /** 헤더·사이드바가 있는 일반 페이지 레이아웃 (인덱스, 카테고리, 레시피 등록·상세) */

@@ -4,8 +4,8 @@ import { useActionState, useLayoutEffect, useRef, useState, type FormEvent } fro
 import { useRouter } from "next/navigation";
 import { createRecipe, deleteRecipe, updateRecipe, type RecipeFormState } from "@/app/actions/recipes";
 import { getRecipeImage, RECIPE_LIMITS, type Category, type Recipe } from "@/lib/recipes";
-import ConfirmDeleteModal from "./ConfirmDeleteModal";
-import FormField, { errorProps } from "./FormField";
+import ConfirmDeleteModal from "@/components/ui/ConfirmDeleteModal";
+import FormField, { errorProps } from "@/components/ui/FormField";
 import RecipeThumbnail from "./RecipeThumbnail";
 import VideoPreview from "./VideoPreview";
 import { useOpenGraphImage } from "./useOpenGraphImage";
