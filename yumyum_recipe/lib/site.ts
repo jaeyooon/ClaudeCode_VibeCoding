@@ -2,4 +2,4 @@
 export const APP_NAME = "냠냠 레시피";
 
 /** 기본 설명 (페이지 설명이 없을 때 meta description·오픈 그래프에 사용) */
-export const APP_DESCRIPTION = "유튜브 요리 영상과 함께 나만의 레시피를 저장하고 카테고리별로 정리하세요.";
+export const APP_DESCRIPTION = "평소에 만들고 싶던 레시피를 카테고리별로 저장하고 맛있는 한끼 하세요😉";

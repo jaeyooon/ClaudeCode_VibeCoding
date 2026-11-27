@@ -4,11 +4,11 @@ import { Suspense } from "react";
 import LoginForm from "@/components/auth/LoginForm";
 import OAuthErrorToast from "@/components/auth/OAuthErrorToast";
 
-export const metadata: Metadata = pageMetadata({
-  title: "로그인",
-  description: "냠냠 레시피에 로그인하고 저장해 둔 나만의 레시피를 확인하세요.",
-  path: "/login",
-});
+/**
+ * 메인 주소(/)를 공유하면 로그인하지 않은 미리보기 봇은 이 페이지로 이동해 태그를 읽음.
+ * 그래서 탭 제목·미리보기 모두 "로그인"이 아닌 앱 이름과 서비스 소개(lib/site.ts의 APP_DESCRIPTION)로 표시
+ */
+export const metadata: Metadata = pageMetadata({ path: "/login" });
 
 export default function LoginPage() {
   return (
