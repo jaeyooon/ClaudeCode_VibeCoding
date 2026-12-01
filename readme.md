@@ -16,6 +16,9 @@
 >   
 > 👉 https://yumyum-recipe.vercel.app/  
 
+<br/><img width="1614" height="890" alt="yumyum_recipe_thum3" src="https://github.com/user-attachments/assets/11d0c9f7-fb31-4693-9a7a-833bdcbe75ec" />
+
+
 - 카카오 소셜 로그인을 포함한 로그인 기능  & 회원가입 기능
 - 로그인된 사용자만 **특정 페이지**에 접근 가능하도록 제한하는 기능  
   - 인덱스 페이지
